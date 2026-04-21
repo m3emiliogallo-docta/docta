@@ -2,822 +2,606 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 <title>DOCTA — Tu Barrio, Tus Comercios</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --d:#f98530; --o:#f1c943; --c:#0ea05f; --t:#00aef3; --a:#a4388e;
-  --orange:#f98530; --bg:#f2f3f7; --white:#fff; --dark:#1a1a2e;
-  --text:#1a1a1a; --muted:#888; --border:#e8e8e8;
-  --radius:16px; --radius-sm:10px;
-  --font:'Nunito',sans-serif;
+  --naranja:#f98530;--amarillo:#f1c943;--verde:#0ea05f;
+  --celeste:#00aef3;--violeta:#a4388e;--oscuro:#1a1a2e;
+  --fondo:#f2f3f7;--blanco:#fff;--texto:#1a1a1a;
+  --gris:#888;--borde:#e8e8e8;--radio:16px;
+  --fuente:'Nunito',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:var(--font);background:var(--bg);color:var(--text);max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;}
+html,body{height:100%;overflow:hidden;}
+body{font-family:var(--fuente);background:var(--fondo);color:var(--texto);max-width:480px;margin:0 auto;display:flex;flex-direction:column;height:100%;}
 
-/* SCREEN SYSTEM */
-.screen{display:none;flex-direction:column;min-height:100vh;padding-bottom:80px;}
-.screen.active{display:flex;}
+/* PANTALLAS */
+.pant{display:none;flex-direction:column;flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:80px;}
+.pant.on{display:flex;}
 
-/* ===== TOP HEADER ===== */
-.header{background:var(--white);padding:16px 16px 12px;position:sticky;top:0;z-index:50;box-shadow:0 1px 0 var(--border);}
-.header-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.greeting{flex:1;}
-.greeting-hello{font-size:13px;color:var(--muted);font-weight:600;}
-.greeting-name{font-size:15px;font-weight:800;color:var(--text);}
-.logo-block{display:flex;gap:3px;align-items:center;}
-.ll{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:white;}
-.logo-tag{font-size:7px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin-top:2px;font-weight:700;}
-.header-actions{display:flex;gap:8px;align-items:center;}
-.icon-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;position:relative;}
-.notif-badge{position:absolute;top:-2px;right:-2px;width:16px;height:16px;background:#e74c3c;border-radius:50%;font-size:9px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;border:2px solid white;}
+/* HEADER */
+.hdr{background:var(--blanco);padding:14px 16px 12px;position:sticky;top:0;z-index:100;border-bottom:1px solid var(--borde);flex-shrink:0;}
+.hdr-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.sal-hi{font-size:12px;color:var(--gris);font-weight:600;}
+.sal-nm{font-size:16px;font-weight:900;}
+.logo{display:flex;gap:3px;margin-left:auto;}
+.ll{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:white;}
+.buscador{background:var(--fondo);border-radius:12px;display:flex;align-items:center;gap:10px;padding:10px 14px;}
+.buscador input{background:none;border:none;outline:none;font-size:14px;font-family:var(--fuente);color:var(--texto);flex:1;}
+.buscador input::placeholder{color:#bbb;}
 
-/* SEARCH */
-.search-wrap{background:#f2f3f7;border-radius:14px;display:flex;align-items:center;gap:10px;padding:11px 14px;}
-.search-wrap input{background:none;border:none;outline:none;font-size:14px;font-family:var(--font);color:var(--text);flex:1;}
-.search-wrap input::placeholder{color:#bbb;}
-.search-icon{font-size:16px;color:#bbb;}
+/* CAB PAGINA */
+.cab{background:var(--blanco);padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:100;flex-shrink:0;}
+.cab-back{font-size:22px;cursor:pointer;line-height:1;}
+.cab-tit{font-size:16px;font-weight:900;}
+.cab-acc{margin-left:auto;font-size:13px;font-weight:800;color:var(--naranja);cursor:pointer;}
 
-/* LOCATION BANNER */
-.location-banner{margin:12px 16px 0;background:#eaf4ff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;}
-.loc-icon{width:38px;height:38px;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.loc-text{flex:1;}
-.loc-title{font-size:13px;font-weight:800;color:#0066cc;}
-.loc-sub{font-size:11px;color:#5599cc;margin-top:1px;}
-.loc-action{font-size:12px;font-weight:800;color:var(--t);white-space:nowrap;}
+/* ROLES */
+.roles{background:var(--blanco);border-bottom:1px solid var(--borde);display:flex;flex-shrink:0;}
+.rol-tab{flex:1;padding:10px 0;text-align:center;font-size:12px;font-weight:800;color:var(--gris);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;}
+.rol-tab.on{color:var(--naranja);border-bottom-color:var(--naranja);}
 
-/* CATEGORIES */
-.cats-scroll{display:flex;gap:8px;padding:14px 16px 0;overflow-x:auto;}
-.cats-scroll::-webkit-scrollbar{display:none;}
-.cat-chip{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;border:2px solid var(--border);background:white;color:var(--text);transition:all .15s;flex-shrink:0;}
-.cat-chip.active{background:var(--orange);color:white;border-color:var(--orange);}
-.cat-chip span{font-size:15px;}
+/* CHIPS CATS */
+.cats{display:flex;gap:8px;padding:14px 16px 0;overflow-x:auto;flex-shrink:0;}
+.cats::-webkit-scrollbar{display:none;}
+.chip{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:30px;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer;border:2px solid var(--borde);background:white;color:var(--texto);flex-shrink:0;transition:all .15s;}
+.chip.on{background:var(--naranja);color:white;border-color:var(--naranja);}
+.subcats{display:none;gap:6px;padding:8px 16px 0;overflow-x:auto;flex-shrink:0;}
+.subcats::-webkit-scrollbar{display:none;}
+.subcats.on{display:flex;}
+.schip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--borde);background:white;color:var(--gris);cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.schip.on{background:var(--oscuro);color:white;border-color:var(--oscuro);}
 
-/* SECTION TITLE */
-.section-title{font-size:18px;font-weight:900;color:var(--text);padding:16px 16px 10px;display:flex;align-items:center;gap:8px;}
+/* SEC TITLE */
+.sec{font-size:18px;font-weight:900;padding:16px 16px 10px;display:flex;align-items:center;gap:8px;}
 
-/* OFFER CARDS — big image style */
-.offers-list{padding:0 16px;display:flex;flex-direction:column;gap:14px;}
-.offer-card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);cursor:pointer;transition:transform .15s;}
-.offer-card:hover{transform:scale(.99);}
-.offer-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:#1a1a2e;}
-.offer-img{width:100%;height:100%;object-fit:cover;}
-.offer-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;}
-.badge-discount{position:absolute;top:12px;left:12px;background:var(--orange);color:white;font-size:13px;font-weight:900;padding:5px 12px;border-radius:30px;}
-.badge-featured{position:absolute;top:12px;left:90px;background:var(--orange);color:white;font-size:11px;font-weight:800;padding:5px 10px;border-radius:30px;display:flex;align-items:center;gap:4px;}
-.btn-fav{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.15);}
-.btn-share{position:absolute;bottom:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.offer-body{padding:14px;}
-.offer-shop-name{font-size:11px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
-.offer-title{font-size:15px;font-weight:800;color:var(--text);line-height:1.3;margin-bottom:10px;}
-.offer-price-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.offer-price{font-size:20px;font-weight:900;color:var(--orange);}
-.offer-price-old{font-size:14px;color:var(--muted);text-decoration:line-through;font-weight:600;}
-.offer-meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;}
-.offer-meta .dot{width:4px;height:4px;border-radius:50%;background:var(--border);}
+/* TARJETAS OFERTA */
+.of-list{padding:0 16px;display:flex;flex-direction:column;gap:14px;}
+.of-card{background:white;border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);cursor:pointer;}
+.of-img{position:relative;width:100%;height:190px;overflow:hidden;}
+.of-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:70px;}
+.b-desc{position:absolute;top:12px;left:12px;background:var(--naranja);color:white;font-size:13px;font-weight:900;padding:5px 12px;border-radius:30px;}
+.b-dest{position:absolute;top:12px;left:90px;background:var(--naranja);color:white;font-size:11px;font-weight:800;padding:5px 10px;border-radius:30px;}
+.b-fav{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+.b-share{position:absolute;bottom:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--verde);color:white;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+.of-body{padding:14px;}
+.of-shop{font-size:11px;font-weight:900;color:var(--naranja);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.of-tit{font-size:15px;font-weight:800;line-height:1.3;margin-bottom:10px;}
+.of-precio-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.of-precio{font-size:20px;font-weight:900;color:var(--naranja);}
+.of-viejo{font-size:14px;color:var(--gris);text-decoration:line-through;font-weight:600;}
+.of-meta{font-size:12px;color:var(--gris);font-weight:600;}
+.btn-consultar{width:100%;padding:11px;margin-top:12px;background:var(--naranja);color:white;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:var(--fuente);}
 
-/* SMALL CARDS GRID (2 cols) */
-.offers-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;}
-.offer-card-sm{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;}
-.offer-sm-img{width:100%;height:130px;position:relative;overflow:hidden;}
-.offer-sm-img .offer-img-ph{font-size:48px;}
-.offer-sm-body{padding:10px;}
-.offer-sm-shop{font-size:10px;font-weight:800;color:var(--orange);text-transform:uppercase;letter-spacing:.3px;}
-.offer-sm-title{font-size:12px;font-weight:800;color:var(--text);margin:3px 0;line-height:1.3;}
-.offer-sm-price{font-size:15px;font-weight:900;color:var(--orange);}
-.offer-sm-old{font-size:11px;color:var(--muted);text-decoration:line-through;}
-.offer-sm-meta{font-size:10px;color:var(--muted);margin-top:4px;font-weight:600;}
+/* GRILLA 2 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;}
+.of-sm{background:white;border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;}
+.of-sm-img{width:100%;height:120px;position:relative;overflow:hidden;}
+.of-sm-body{padding:10px;}
+.of-sm-shop{font-size:10px;font-weight:900;color:var(--naranja);text-transform:uppercase;}
+.of-sm-tit{font-size:12px;font-weight:800;margin:3px 0;line-height:1.3;}
+.of-sm-precio{font-size:15px;font-weight:900;color:var(--naranja);}
+.of-sm-viejo{font-size:11px;color:var(--gris);text-decoration:line-through;}
+.of-sm-meta{font-size:10px;color:var(--gris);margin-top:4px;font-weight:600;}
+
+/* BANNERS REGISTRO */
+.banners{display:flex;gap:10px;padding:12px 16px;}
+.banner{flex:1;border-radius:14px;padding:14px;text-align:center;cursor:pointer;}
+.ban-ico{font-size:24px;margin-bottom:6px;}
+.ban-tit{font-size:13px;font-weight:900;color:white;}
+.ban-sub{font-size:10px;color:rgba(255,255,255,.75);margin-top:3px;}
 
 /* COMERCIOS */
-.comercios-list{padding:0 16px;display:flex;flex-direction:column;gap:12px;}
-.comercio-card{background:white;border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;}
-.com-logo-big{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.com-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.com-card{background:white;border-radius:var(--radio);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer;}
+.com-logo{width:54px;height:54px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
 .com-info{flex:1;min-width:0;}
-.com-name-big{font-size:14px;font-weight:800;}
-.com-cat-row{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;}
-.com-stats-row{display:flex;gap:10px;margin-top:6px;}
-.com-stat-sm{font-size:11px;font-weight:700;color:var(--muted);}
-.com-stat-sm b{color:var(--text);}
-.com-plan-tag{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;}
-.plan-bas{background:#e6f7ff;color:#005a8a;}
-.plan-est{background:#f7eef6;color:#6a1a5a;}
-.plan-pre{background:#fff0e8;color:#a04a00;}
-.com-arrow{font-size:18px;color:#ccc;}
+.com-nm{font-size:14px;font-weight:900;}
+.com-sub{font-size:11px;color:var(--gris);margin-top:2px;font-weight:600;}
+.com-stats{display:flex;gap:10px;margin-top:5px;}
+.com-st{font-size:11px;font-weight:700;color:var(--gris);}
+.com-st b{color:var(--texto);}
+.plan-pill{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.p-bas{background:#e6f7ff;color:#005a8a;}
+.p-est{background:#f7eef6;color:#6a1a5a;}
+.p-pre{background:#fff0e8;color:#a04a00;}
 
-/* CONSULTAS / MENSAJERÍA INTERNA */
-.consultas-list{padding:0 16px;display:flex;flex-direction:column;gap:12px;}
-.consulta-card{background:white;border-radius:var(--radius);padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--border);cursor:pointer;}
-.consulta-card.nueva{border-left-color:var(--orange);}
-.consulta-card.respondida{border-left-color:var(--c);}
-.con-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.con-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:white;flex-shrink:0;}
-.con-name{font-size:13px;font-weight:800;}
-.con-detail{font-size:11px;color:var(--muted);margin-top:2px;font-weight:600;}
-.con-time{margin-left:auto;font-size:11px;color:var(--muted);}
-.con-new-tag{font-size:9px;font-weight:800;background:var(--orange);color:white;padding:2px 7px;border-radius:20px;margin-left:6px;}
-.con-oferta-box{background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;}
-.con-of-icon{font-size:22px;}
-.con-of-title{font-size:12px;font-weight:700;}
-.con-of-badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px;display:inline-block;margin-top:3px;}
-.con-msg{font-size:12px;color:#555;line-height:1.6;font-style:italic;padding:10px 12px;background:#fafafa;border-radius:8px;border-left:3px solid var(--border);margin-bottom:12px;}
-.con-btns{display:flex;gap:8px;}
-.btn-responder{flex:1;padding:10px;background:var(--orange);color:white;border:none;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer;font-family:var(--font);}
-.btn-leida{padding:10px 14px;background:var(--bg);color:var(--muted);border:none;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font);}
+/* MENSAJES */
+.msg-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.msg-card{background:white;border-radius:var(--radio);padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--borde);cursor:pointer;}
+.msg-card.nuevo{border-left-color:var(--naranja);}
+.msg-card.leido{border-left-color:var(--verde);}
+.msg-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.msg-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:white;flex-shrink:0;}
+.msg-nm{font-size:13px;font-weight:900;}
+.msg-dir{font-size:11px;color:var(--gris);margin-top:2px;font-weight:600;}
+.msg-hr{margin-left:auto;font-size:11px;color:var(--gris);flex-shrink:0;}
+.tag-nvo{font-size:9px;font-weight:900;background:var(--naranja);color:white;padding:2px 7px;border-radius:20px;margin-left:6px;}
+.msg-of{background:var(--fondo);border-radius:10px;padding:10px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;}
+.msg-of-ico{font-size:22px;}
+.msg-of-tit{font-size:12px;font-weight:700;}
+.msg-of-bdg{font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px;display:inline-block;margin-top:3px;}
+.msg-txt{font-size:13px;color:#555;line-height:1.6;font-style:italic;padding:10px 12px;background:#fafafa;border-radius:8px;border-left:3px solid var(--borde);margin-bottom:12px;}
+.btn-resp{flex:1;padding:10px;background:var(--naranja);color:white;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--fuente);}
+.btn-lei{padding:10px 14px;background:var(--fondo);color:var(--gris);border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--fuente);}
 
-/* CHAT INTERNO */
-.chat-screen{display:flex;flex-direction:column;height:100vh;padding-bottom:0;}
-.chat-header{background:white;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;}
-.chat-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:white;flex-shrink:0;}
-.chat-name{font-size:14px;font-weight:800;}
-.chat-sub{font-size:11px;color:var(--muted);margin-top:1px;}
-.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg);}
-.msg-bubble{max-width:78%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.5;}
-.msg-out{background:var(--orange);color:white;border-bottom-right-radius:4px;align-self:flex-end;}
-.msg-in{background:white;color:var(--text);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 1px 4px rgba(0,0,0,.07);}
-.msg-time{font-size:10px;margin-top:4px;opacity:.7;}
-.msg-out .msg-time{text-align:right;}
-.chat-input-bar{background:white;padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:flex-end;position:sticky;bottom:0;}
-.chat-input{flex:1;padding:10px 14px;border-radius:22px;border:1.5px solid var(--border);font-size:14px;font-family:var(--font);outline:none;resize:none;max-height:100px;line-height:1.4;}
-.chat-input:focus{border-color:var(--orange);}
-.chat-send{width:42px;height:42px;border-radius:50%;background:var(--orange);border:none;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;flex:1;overflow:hidden;}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--fondo);-webkit-overflow-scrolling:touch;}
+.bur-out{display:flex;justify-content:flex-end;}
+.bur-in{display:flex;justify-content:flex-start;}
+.bur{max-width:78%;padding:10px 14px;border-radius:18px;font-size:13px;line-height:1.5;}
+.bur-o{background:var(--naranja);color:white;border-bottom-right-radius:4px;}
+.bur-i{background:white;color:var(--texto);border-bottom-left-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+.bur-hr{font-size:10px;margin-top:4px;opacity:.65;text-align:right;}
+.chat-bar{background:white;padding:12px 16px;border-top:1px solid var(--borde);display:flex;gap:10px;align-items:flex-end;flex-shrink:0;}
+.chat-inp{flex:1;padding:10px 14px;border-radius:22px;border:1.5px solid var(--borde);font-size:14px;font-family:var(--fuente);outline:none;resize:none;max-height:100px;line-height:1.4;}
+.chat-inp:focus{border-color:var(--naranja);}
+.btn-send{width:42px;height:42px;border-radius:50%;background:var(--naranja);border:none;color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 
 /* BANDEJA VECINO */
-.inbox-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
-.inbox-item{background:white;border-radius:var(--radius);padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 1px 6px rgba(0,0,0,.06);cursor:pointer;border-left:4px solid transparent;}
-.inbox-item.unread{border-left-color:var(--orange);}
-.inbox-av{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.inbox-info{flex:1;min-width:0;}
-.inbox-shop{font-size:13px;font-weight:800;color:var(--text);}
-.inbox-preview{font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.inbox-time{font-size:10px;color:var(--muted);flex-shrink:0;}
-.inbox-unread-dot{width:9px;height:9px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+.bandeja-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.bandeja-item{background:white;border-radius:var(--radio);padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.06);border-left:4px solid transparent;}
+.bandeja-item.noleido{border-left-color:var(--naranja);}
+.band-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.band-info{flex:1;min-width:0;}
+.band-com{font-size:13px;font-weight:900;}
+.band-prev{font-size:11px;color:var(--gris);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.band-hr{font-size:10px;color:var(--gris);flex-shrink:0;}
+.puntito{width:9px;height:9px;border-radius:50%;background:var(--naranja);flex-shrink:0;}
 
-/* APROBACIÓN ADMIN */
-.approval-card{background:white;border-radius:var(--radius);padding:14px;margin:0 16px 10px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--o);}
-.ap-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.ap-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.ap-name{font-size:14px;font-weight:800;}
-.ap-sub{font-size:11px;color:var(--muted);margin-top:2px;}
-.ap-tag{font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;background:#fff8e6;color:#7a4200;margin-left:auto;}
-.ap-details{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
-.ap-detail{font-size:11px;color:var(--muted);font-weight:600;background:var(--bg);padding:4px 10px;border-radius:20px;}
+/* APROBACIONES */
+.aprov-card{background:white;border-radius:var(--radio);padding:14px;margin:0 16px 10px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:4px solid var(--amarillo);}
+.ap-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.ap-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.ap-nm{font-size:14px;font-weight:900;}
+.ap-sub{font-size:11px;color:var(--gris);margin-top:2px;font-weight:600;}
+.tag-pend{margin-left:auto;font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;background:#fff8e6;color:#7a4200;}
+.ap-datos{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.ap-dato{font-size:11px;font-weight:600;color:var(--gris);background:var(--fondo);padding:4px 10px;border-radius:20px;}
 .ap-btns{display:flex;gap:8px;}
-.btn-aprobar{flex:1;padding:10px;background:var(--c);color:white;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--font);}
-.btn-rechazar{flex:1;padding:10px;background:#feecec;color:#a00;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:var(--font);}
+.btn-apr{flex:1;padding:10px;background:var(--verde);color:white;border:none;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer;font-family:var(--fuente);}
+.btn-rech{flex:1;padding:10px;background:#feecec;color:#a00;border:none;border-radius:10px;font-size:13px;font-weight:900;cursor:pointer;font-family:var(--fuente);}
 
-/* FORMS */
-.form-page{padding:16px;}
-.form-section-title{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--bg);}
-.field{margin-bottom:12px;}
-.field label{font-size:12px;font-weight:700;color:var(--text);display:block;margin-bottom:5px;}
-.field label .req{color:var(--orange);}
-.field label .opt{color:#bbb;font-weight:400;font-size:11px;}
-.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--border);background:white;color:var(--text);font-size:14px;font-family:var(--font);outline:none;transition:border-color .15s;}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--t);}
-.field textarea{resize:none;min-height:80px;line-height:1.5;}
-.field .hint{font-size:11px;color:var(--muted);margin-top:4px;}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+/* ADMIN TABLE */
+.tabla{margin:0 16px;background:white;border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.t-row{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--fondo);}
+.t-row:last-child{border-bottom:none;}
+.t-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.t-info{flex:1;min-width:0;}
+.t-nm{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.t-plan{font-size:10px;font-weight:700;color:var(--gris);margin-top:1px;}
+.t-der{text-align:right;flex-shrink:0;}
+.t-monto{font-size:13px;font-weight:800;}
+.st-p{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:#e6f8f1;color:#065c35;display:inline-block;margin-top:2px;}
+.st-n{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:#feecec;color:#a00;display:inline-block;margin-top:2px;}
+.st-pa{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;background:#fff8e6;color:#7a4200;display:inline-block;margin-top:2px;}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 16px 0;}
+.stat-c{background:white;border-radius:var(--radio);padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.stat-n{font-size:28px;font-weight:900;}
+.stat-l{font-size:11px;color:var(--gris);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.3px;}
+.stat-s{font-size:11px;font-weight:700;margin-top:3px;}
+.rec-card{margin:12px 16px;background:var(--oscuro);border-radius:var(--radio);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+.rec-l{font-size:11px;color:rgba(255,255,255,.5);font-weight:600;}
+.rec-v{font-size:22px;font-weight:900;color:white;}
+.rec-v2{font-size:18px;font-weight:900;color:var(--amarillo);}
+
+/* COMERCIANTE PANEL */
+.grid2s{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+.sc{background:white;border-radius:var(--radio);padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.sc-v{font-size:26px;font-weight:900;}
+.sc-l{font-size:11px;color:var(--gris);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.3px;}
+.sc-s{font-size:11px;font-weight:700;margin-top:3px;color:var(--verde);}
+.graf{background:white;border-radius:var(--radio);padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.graf-t{font-size:13px;font-weight:800;margin-bottom:14px;}
+.g-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.g-lab{font-size:11px;color:var(--gris);font-weight:600;width:90px;flex-shrink:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.g-pist{flex:1;height:10px;background:var(--fondo);border-radius:20px;overflow:hidden;}
+.g-bar{height:100%;border-radius:20px;}
+.g-val{font-size:11px;font-weight:900;width:28px;text-align:right;flex-shrink:0;}
+
+/* FORMULARIOS */
+.form-p{padding:16px;}
+.f-sec{font-size:11px;font-weight:800;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--fondo);}
+.campo{margin-bottom:12px;}
+.campo label{font-size:12px;font-weight:700;display:block;margin-bottom:5px;}
+.campo label .req{color:var(--naranja);}
+.campo label .opc{color:#bbb;font-weight:400;font-size:11px;}
+.campo input,.campo select,.campo textarea{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--borde);background:white;color:var(--texto);font-size:14px;font-family:var(--fuente);outline:none;}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--celeste);}
+.campo textarea{resize:none;min-height:80px;line-height:1.5;}
+.campo .ay{font-size:11px;color:var(--gris);margin-top:4px;}
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* PLANES */
+.planes{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.plan-op{background:white;border-radius:var(--radio);padding:16px;border:2px solid var(--borde);cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s;}
+.plan-op.on{border-color:var(--naranja);background:#fff8f3;}
+.radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--borde);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.plan-op.on .radio{border-color:var(--naranja);background:var(--naranja);}
+.plan-op.on .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:white;}
+.plan-inf{flex:1;}
+.plan-nm{font-size:14px;font-weight:900;}
+.plan-ft{font-size:11px;color:var(--gris);margin-top:2px;}
+.plan-pr{font-size:16px;font-weight:900;color:var(--naranja);}
+.plan-pr small{font-size:11px;font-weight:600;color:var(--gris);}
+
+/* BADGES */
+.sel-bdg{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px;}
+.bdg-op{padding:7px 13px;border-radius:30px;border:2px solid var(--borde);background:white;font-size:12px;font-weight:800;cursor:pointer;font-family:var(--fuente);transition:all .15s;}
+.bdg-op.on{background:var(--naranja);color:white;border-color:var(--naranja);}
 
 /* UPLOAD */
-.upload-zone{border:2px dashed #ddd;border-radius:14px;padding:20px;text-align:center;cursor:pointer;position:relative;overflow:hidden;background:#fafafa;transition:all .2s;}
-.upload-zone:hover{border-color:var(--t);background:#f0f9ff;}
-.upload-zone.has-img{border-style:solid;border-color:var(--c);}
-.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
-.uz-icon{font-size:32px;display:block;margin-bottom:8px;}
-.uz-title{font-size:13px;font-weight:700;color:#555;}
-.uz-sub{font-size:11px;color:#bbb;margin-top:3px;}
-.uz-prev{max-width:100%;max-height:150px;object-fit:contain;border-radius:10px;display:none;margin:0 auto;}
-.uz-prev.show{display:block;}
-.uz-txt.hide{display:none;}
-.uz-clear{font-size:12px;color:var(--orange);cursor:pointer;margin-top:8px;display:none;font-weight:700;}
-.uz-clear.show{display:inline-block;}
+.uzone{border:2px dashed #ddd;border-radius:14px;padding:20px;text-align:center;cursor:pointer;position:relative;overflow:hidden;background:#fafafa;transition:all .2s;}
+.uzone:hover{border-color:var(--celeste);background:#f0f9ff;}
+.uzone.hasimg{border-style:solid;border-color:var(--verde);}
+.uzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.u-ico{font-size:30px;display:block;margin-bottom:8px;}
+.u-tit{font-size:13px;font-weight:700;color:#555;}
+.u-sub{font-size:11px;color:#bbb;margin-top:3px;}
+.u-prev{max-width:100%;max-height:140px;object-fit:contain;border-radius:10px;display:none;margin:0 auto;}
+.u-prev.on{display:block;}
+.u-txt.off{display:none;}
+.u-clr{font-size:12px;color:var(--naranja);cursor:pointer;margin-top:8px;display:none;font-weight:700;}
+.u-clr.on{display:inline-block;}
 
-.fotos-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px;}
-.fslot{border:2px dashed #ddd;border-radius:10px;height:72px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;background:#fafafa;}
-.fslot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2;}
-.fslot .plus{font-size:24px;color:#ccc;}
-.fslot img{width:100%;height:100%;object-fit:cover;display:none;border-radius:8px;}
-.fslot img.show{display:block;}
-.fslot .rm{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.55);color:white;font-size:9px;border:none;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:3;}
-.fslot .rm.show{display:flex;}
-
-/* BADGE SELECTOR */
-.badge-opts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
-.badge-opt{padding:7px 14px;border-radius:30px;border:2px solid var(--border);background:white;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;font-family:var(--font);}
-.badge-opt.sel{background:var(--orange);color:white;border-color:var(--orange);}
-
-/* PLAN SELECTOR */
-.plan-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
-.plan-opt{background:white;border-radius:var(--radius);padding:16px;border:2px solid var(--border);cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:12px;}
-.plan-opt.sel{border-color:var(--orange);background:#fff8f3;}
-.plan-opt .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
-.plan-opt.sel .radio{border-color:var(--orange);background:var(--orange);}
-.plan-opt.sel .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:white;}
-.plan-label{flex:1;}
-.plan-label .pn{font-size:14px;font-weight:800;}
-.plan-label .pf{font-size:11px;color:var(--muted);margin-top:2px;}
-.plan-price-tag{font-size:16px;font-weight:900;color:var(--orange);}
-.plan-price-tag small{font-size:11px;font-weight:600;color:var(--muted);}
-
-/* ADMIN */
-.admin-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;margin-bottom:4px;}
-.admin-stat{background:white;border-radius:var(--radius);padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-.admin-stat .asv{font-size:26px;font-weight:900;font-family:var(--font);}
-.admin-stat .asl{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.3px;}
-.admin-stat .ass{font-size:11px;font-weight:700;margin-top:3px;}
-.recaudado-card{margin:12px 16px;background:var(--dark);border-radius:var(--radius);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
-.rec-left .rl{font-size:11px;color:rgba(255,255,255,.5);font-weight:600;}
-.rec-left .rv{font-size:24px;font-weight:900;color:white;}
-.rec-right .rl{font-size:11px;color:rgba(255,255,255,.5);font-weight:600;text-align:right;}
-.rec-right .rv{font-size:18px;font-weight:900;color:var(--o);}
-
-.admin-table{margin:0 16px;background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-.at-row{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bg);}
-.at-row:last-child{border-bottom:none;}
-.at-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
-.at-info{flex:1;min-width:0;}
-.at-name{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.at-plan{font-size:10px;font-weight:700;color:var(--muted);margin-top:1px;}
-.at-right{text-align:right;flex-shrink:0;}
-.at-amount{font-size:13px;font-weight:800;}
-.at-status{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-top:2px;}
-.st-p{background:#e6f8f1;color:#065c35;} .st-n{background:#feecec;color:#a00;} .st-pa{background:#fff8e6;color:#7a4200;}
-
-/* STATS COMERCIANTE */
-.com-stats-page{padding:0 16px;}
-.stat-cards-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
-.stat-card-p{background:white;border-radius:var(--radius);padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-.stat-card-p .sv{font-size:24px;font-weight:900;}
-.stat-card-p .sl{font-size:11px;color:var(--muted);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.3px;}
-.stat-card-p .ss{font-size:11px;font-weight:700;margin-top:3px;color:var(--c);}
-.bar-chart{background:white;border-radius:var(--radius);padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
-.bc-title{font-size:13px;font-weight:800;margin-bottom:14px;}
-.bc-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
-.bc-label{font-size:11px;color:var(--muted);font-weight:600;width:80px;flex-shrink:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.bc-track{flex:1;height:10px;background:var(--bg);border-radius:20px;overflow:hidden;}
-.bc-fill{height:100%;border-radius:20px;}
-.bc-val{font-size:11px;font-weight:800;width:28px;text-align:right;flex-shrink:0;}
-
-/* BTN PRIMARY */
-.btn-primary{width:100%;padding:14px;background:var(--orange);color:white;border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;font-family:var(--font);margin-top:8px;}
-.btn-primary:hover{opacity:.9;}
-.btn-secondary-outline{width:100%;padding:13px;background:white;color:var(--text);border:2px solid var(--border);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--font);margin-top:8px;}
+/* BOTONES */
+.btn-pri{width:100%;padding:14px;background:var(--naranja);color:white;border:none;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;font-family:var(--fuente);margin-top:8px;}
+.btn-pri:hover{opacity:.9;}
+.btn-sec{width:100%;padding:13px;background:white;color:var(--texto);border:2px solid var(--borde);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--fuente);margin-top:8px;}
+.info-b{border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:4px 0 12px;}
 
 /* TOAST */
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:white;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:700;font-family:var(--font);box-shadow:0 4px 20px rgba(0,0,0,.25);opacity:0;transition:all .3s;z-index:999;white-space:nowrap;}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--oscuro);color:white;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:700;box-shadow:0 4px 20px rgba(0,0,0,.25);opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none;}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0);}
 
-/* ===== BOTTOM NAV ===== */
-.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:white;border-top:1px solid var(--border);display:flex;padding:8px 0 12px;z-index:100;box-shadow:0 -2px 12px rgba(0,0,0,.06);}
-.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
-.nav-btn .ni{font-size:20px;transition:transform .15s;}
-.nav-btn .nl{font-size:9px;font-weight:700;color:var(--muted);}
-.nav-btn.active .ni{transform:scale(1.1);}
-.nav-btn.active .nl{color:var(--orange);font-weight:800;}
-.nav-btn .nb{position:relative;}
-.nav-btn .nb-dot{position:absolute;top:-2px;right:-4px;width:8px;height:8px;background:#e74c3c;border-radius:50%;border:1.5px solid white;}
+/* NAV */
+.nav{background:white;border-top:1px solid var(--borde);display:flex;padding:8px 0 12px;flex-shrink:0;z-index:100;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;}
+.nb-ico{font-size:20px;transition:transform .15s;}
+.nb-lbl{font-size:9px;font-weight:700;color:var(--gris);}
+.nb.on .nb-ico{transform:scale(1.1);}
+.nb.on .nb-lbl{color:var(--naranja);font-weight:900;}
+.nb-pt{position:relative;display:inline-block;}
+.nb-dot{position:absolute;top:-2px;right:-5px;width:8px;height:8px;background:#e74c3c;border-radius:50%;border:1.5px solid white;}
 
-/* ROLE SWITCHER TOP */
-.role-bar{background:white;border-bottom:1px solid var(--border);display:flex;padding:0 16px;gap:0;}
-.role-tab{flex:1;padding:10px 0;text-align:center;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .15s;}
-.role-tab.active{color:var(--orange);border-bottom-color:var(--orange);}
+/* VACIO */
+.vacio{text-align:center;padding:48px 20px;color:var(--gris);}
+.vacio-ico{font-size:48px;margin-bottom:12px;}
+.vacio-tit{font-size:16px;font-weight:800;color:var(--texto);margin-bottom:6px;}
 
-/* PAGE HEADER */
-.page-header{padding:14px 16px 10px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
-.ph-back{font-size:20px;cursor:pointer;}
-.ph-title{font-size:16px;font-weight:800;}
-.ph-action{margin-left:auto;font-size:12px;font-weight:800;color:var(--orange);cursor:pointer;}
-
-/* EMPTY */
-.empty{text-align:center;padding:48px 20px;color:var(--muted);}
-.empty .ei{font-size:48px;margin-bottom:12px;}
-.empty .et{font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;}
-.empty .es{font-size:13px;}
-
-/* SUB CHIPS */
-.sub-chips-scroll{display:flex;gap:6px;padding:10px 16px 0;overflow-x:auto;}
-.sub-chips-scroll::-webkit-scrollbar{display:none;}
-.sub-chip{padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700;border:1.5px solid var(--border);background:white;color:var(--muted);cursor:pointer;white-space:nowrap;flex-shrink:0;}
-.sub-chip.active{background:var(--dark);color:white;border-color:var(--dark);}
+/* CHIPS FILTRO */
+.fchips{display:flex;gap:7px;padding:10px 16px;overflow-x:auto;flex-shrink:0;}
+.fchips::-webkit-scrollbar{display:none;}
 </style>
 </head>
 <body>
 
-<!-- ROLE BAR -->
-<div class="role-bar" id="role-bar">
-  <div class="role-tab active" onclick="setRole('vecino',this)">Vecino</div>
-  <div class="role-tab" onclick="setRole('comerciante',this)">Comercio</div>
-  <div class="role-tab" onclick="setRole('admin',this)">Admin</div>
+<div class="roles">
+  <div class="rol-tab on" onclick="setRol('vecino',this)">Vecino</div>
+  <div class="rol-tab" onclick="setRol('comerciante',this)">Comercio</div>
+  <div class="rol-tab" onclick="setRol('admin',this)">Admin</div>
 </div>
 
-<!-- ===== SCREEN: INICIO (VECINO) ===== -->
-<div class="screen active" id="sc-inicio">
-  <div class="header">
-    <div class="header-top">
-      <div class="greeting">
-        <div class="greeting-hello">¡Hola, Emilio! 👋</div>
-        <div class="greeting-name">Bienvenido a DOCTA</div>
-      </div>
-      <div class="logo-block">
+<!-- INICIO -->
+<div class="pant on" id="p-inicio">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div><div class="sal-hi">¡Hola, Emilio! 👋</div><div class="sal-nm">Bienvenido a DOCTA</div></div>
+      <div class="logo">
         <div class="ll" style="background:#f98530">D</div>
         <div class="ll" style="background:#f1c943;color:#333">O</div>
         <div class="ll" style="background:#0ea05f">C</div>
         <div class="ll" style="background:#00aef3">T</div>
         <div class="ll" style="background:#a4388e">A</div>
       </div>
-      <div class="header-actions">
-        <div class="icon-btn">📍</div>
-        <div class="icon-btn" style="position:relative">
-          <div class="notif-badge">1</div>
-          👤
-        </div>
-      </div>
     </div>
-    <div class="search-wrap" onclick="document.getElementById('main-search').focus()">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="main-search" placeholder="Buscar ofertas, comercios..." oninput="onSearch(this.value)"/>
-    </div>
+    <div class="buscador"><span style="font-size:16px;color:#bbb">🔍</span><input type="text" placeholder="Buscar ofertas, comercios..." oninput="buscar(this.value)"/></div>
   </div>
-
-  <div class="location-banner">
-    <div class="loc-icon">📍</div>
-    <div class="loc-text">
-      <div class="loc-title">Ver comercios cercanos</div>
-      <div class="loc-sub">Usá tu ubicación para ordenar por distancia</div>
-    </div>
-    <div class="loc-action">Activar →</div>
+  <div class="banners">
+    <div class="banner" style="background:var(--naranja)" onclick="irA('reg-vecino')"><div class="ban-ico">👤</div><div class="ban-tit">Soy vecino</div><div class="ban-sub">Registrarme gratis</div></div>
+    <div class="banner" style="background:var(--oscuro)" onclick="irA('reg-comerciante')"><div class="ban-ico">🏪</div><div class="ban-tit">Soy comerciante</div><div class="ban-sub">Sumar mi comercio</div></div>
   </div>
-
-  <!-- REGISTRO LINKS -->
-  <div style="display:flex;gap:10px;padding:12px 16px 0;">
-    <div style="flex:1;background:var(--orange);border-radius:12px;padding:12px;text-align:center;cursor:pointer;" onclick="navTo('registro-vecino')">
-      <div style="font-size:18px;margin-bottom:4px;">👤</div>
-      <div style="font-size:12px;font-weight:800;color:white;">Soy vecino</div>
-      <div style="font-size:10px;color:rgba(255,255,255,.75);margin-top:2px;">Registrarme gratis</div>
-    </div>
-    <div style="flex:1;background:var(--dark);border-radius:12px;padding:12px;text-align:center;cursor:pointer;" onclick="navTo('registro-comerciante')">
-      <div style="font-size:18px;margin-bottom:4px;">🏪</div>
-      <div style="font-size:12px;font-weight:800;color:white;">Soy comerciante</div>
-      <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:2px;">Sumar mi comercio</div>
-    </div>
+  <div class="cats" id="cats-wrap">
+    <div class="chip on" onclick="filtCat('todos',this)">🏘️ Todos</div>
+    <div class="chip" onclick="filtCat('gastronomia',this)">🍔 Gastronomía</div>
+    <div class="chip" onclick="filtCat('indumentaria',this)">👕 Indumentaria</div>
+    <div class="chip" onclick="filtCat('tecnologia',this)">📱 Tecnología</div>
+    <div class="chip" onclick="filtCat('hogar',this)">🔧 Hogar</div>
+    <div class="chip" onclick="filtCat('mercado',this)">🛒 Mercado</div>
+    <div class="chip" onclick="filtCat('salud',this)">💊 Salud</div>
+    <div class="chip" onclick="filtCat('belleza',this)">✂️ Belleza</div>
   </div>
-
-  <div class="cats-scroll" id="cat-scroll">
-    <div class="cat-chip active" onclick="filterCat('todos',this)"><span>🏘️</span> Todos</div>
-    <div class="cat-chip" onclick="filterCat('gastronomia',this)"><span>🍔</span> Gastronomía</div>
-    <div class="cat-chip" onclick="filterCat('indumentaria',this)"><span>👕</span> Indumentaria</div>
-    <div class="cat-chip" onclick="filterCat('tecnologia',this)"><span>📱</span> Tecnología</div>
-    <div class="cat-chip" onclick="filterCat('hogar',this)"><span>🔧</span> Hogar</div>
-    <div class="cat-chip" onclick="filterCat('mercado',this)"><span>🛒</span> Mercado</div>
-    <div class="cat-chip" onclick="filterCat('salud',this)"><span>💊</span> Salud</div>
-    <div class="cat-chip" onclick="filterCat('belleza',this)"><span>✂️</span> Belleza</div>
-  </div>
-  <div class="sub-chips-scroll" id="sub-chips-scroll" style="display:none"></div>
-
-  <div class="section-title">⚡ Destacadas del día</div>
-  <div id="offers-container"></div>
+  <div class="subcats" id="subcats-wrap"></div>
+  <div class="sec">⚡ Destacadas del día</div>
+  <div id="cont-ofertas"></div>
 </div>
 
-<!-- ===== SCREEN: BUSCAR ===== -->
-<div class="screen" id="sc-buscar">
-  <div class="header">
-    <div class="search-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" placeholder="Buscar ofertas, comercios..." oninput="onSearch(this.value)"/>
-    </div>
-  </div>
-  <div class="section-title">🏪 Todos los comercios</div>
-  <div class="comercios-list" id="comercios-list"></div>
+<!-- BUSCAR -->
+<div class="pant" id="p-buscar">
+  <div class="hdr"><div class="buscador"><span style="font-size:16px;color:#bbb">🔍</span><input type="text" placeholder="Buscar comercios..." oninput="buscarCom(this.value)"/></div></div>
+  <div class="sec" style="font-size:15px">🏪 Comercios del barrio</div>
+  <div class="com-list" id="com-buscar"></div>
 </div>
 
-<!-- ===== SCREEN: MAPA ===== -->
-<div class="screen" id="sc-mapa">
-  <div class="page-header"><span class="ph-title">📍 Mapa del barrio</span></div>
-  <div style="margin:16px;background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">
-    <div style="width:100%;height:260px;background:linear-gradient(135deg,#e8f5e9,#e3f2fd);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
-      <div style="font-size:48px">🗺️</div>
-      <div style="font-size:14px;font-weight:700;color:#555">Mapa interactivo</div>
+<!-- MAPA -->
+<div class="pant" id="p-mapa">
+  <div class="cab"><span class="cab-tit">📍 Mapa del barrio</span></div>
+  <div style="margin:16px;background:white;border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">
+    <div style="width:100%;height:220px;background:linear-gradient(135deg,#e8f5e9,#e3f2fd);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+      <div style="font-size:48px">🗺️</div><div style="font-size:14px;font-weight:700;color:#555">Mapa interactivo</div>
       <div style="font-size:12px;color:#aaa">Integración con Google Maps disponible</div>
     </div>
   </div>
-  <div class="section-title" style="font-size:15px">Comercios cerca tuyo</div>
-  <div class="comercios-list" id="mapa-coms-list"></div>
+  <div class="sec" style="font-size:15px">Comercios cerca tuyo</div>
+  <div class="com-list" id="com-mapa"></div>
 </div>
 
-<!-- ===== SCREEN: FAVORITOS ===== -->
-<div class="screen" id="sc-favoritos">
-  <div class="page-header"><span class="ph-title">❤️ Mis favoritos</span></div>
-  <div class="empty"><div class="ei">❤️</div><div class="et">Sin favoritos todavía</div><div class="es">Tocá el corazón en cualquier oferta para guardarla acá</div></div>
+<!-- FAVORITOS -->
+<div class="pant" id="p-favoritos">
+  <div class="cab"><span class="cab-tit">❤️ Mis favoritos</span></div>
+  <div class="vacio"><div class="vacio-ico">❤️</div><div class="vacio-tit">Sin favoritos todavía</div><div>Tocá el corazón en cualquier oferta</div></div>
 </div>
 
-<!-- ===== SCREEN: CHATS ===== -->
-<div class="screen" id="sc-chats">
-  <div class="page-header"><span class="ph-title">💬 Chats</span><span class="ph-action">Nuevo</span></div>
-  <div class="empty"><div class="ei">💬</div><div class="et">Sin conversaciones</div><div class="es">Cuando contactes un comercio, la conversación aparece acá</div></div>
+<!-- CHATS VECINO -->
+<div class="pant" id="p-chats">
+  <div class="cab"><span class="cab-tit">💬 Mis mensajes</span></div>
+  <div style="height:12px"></div>
+  <div class="bandeja-list" id="lista-bandeja"></div>
 </div>
 
-<!-- ===== SCREEN: PERFIL ===== -->
-<div class="screen" id="sc-perfil">
-  <div class="page-header"><span class="ph-title">👤 Mi perfil</span></div>
-  <div style="padding:20px 16px;">
-    <div style="background:white;border-radius:var(--radius);padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px;">
-      <div style="width:70px;height:70px;border-radius:50%;background:var(--t);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:white;margin:0 auto 12px;">EM</div>
-      <div style="font-size:18px;font-weight:900;">Emilio Martinez</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">📍 Av. Colón 1234 · DOCTA</div>
+<!-- PERFIL -->
+<div class="pant" id="p-perfil">
+  <div class="cab"><span class="cab-tit">👤 Mi perfil</span></div>
+  <div style="padding:20px 16px">
+    <div style="background:white;border-radius:var(--radio);padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px">
+      <div style="width:72px;height:72px;border-radius:50%;background:var(--celeste);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:white;margin:0 auto 12px">EM</div>
+      <div style="font-size:18px;font-weight:900">Emilio Martinez</div>
+      <div style="font-size:12px;color:var(--gris);margin-top:4px">📍 Av. Colón 1234 · DOCTA</div>
     </div>
-    <div style="background:white;border-radius:var(--radius);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);">
-      <div style="padding:14px 16px;border-bottom:1px solid var(--bg);font-size:13px;font-weight:700;cursor:pointer;">⚙️ Configuración</div>
-      <div style="padding:14px 16px;border-bottom:1px solid var(--bg);font-size:13px;font-weight:700;cursor:pointer;">🔔 Notificaciones</div>
-      <div style="padding:14px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#e74c3c;">🚪 Cerrar sesión</div>
+    <div style="background:white;border-radius:var(--radio);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+      <div style="padding:14px 16px;border-bottom:1px solid var(--fondo);font-size:13px;font-weight:700;cursor:pointer">⚙️ Configuración</div>
+      <div style="padding:14px 16px;border-bottom:1px solid var(--fondo);font-size:13px;font-weight:700;cursor:pointer">🔔 Notificaciones</div>
+      <div style="padding:14px 16px;font-size:13px;font-weight:700;cursor:pointer;color:#e74c3c">🚪 Cerrar sesión</div>
     </div>
-  </div>
-</div>
-
-<!-- ===== SCREEN: COMERCIO (tab) ===== -->
-<div class="screen" id="sc-comercio-tab">
-  <div class="page-header"><span class="ph-title">🏪 Mi comercio</span></div>
-  <div style="padding:0 16px;">
-    <div class="stat-cards-2" style="margin-top:16px;">
-      <div class="stat-card-p"><div class="sv" style="color:var(--d)">1.240</div><div class="sl">Vistas</div><div class="ss">+18% este mes</div></div>
-      <div class="stat-card-p"><div class="sv" style="color:var(--orange)">34</div><div class="sl">Consultas</div><div class="ss">↑ 8 esta semana</div></div>
-    </div>
-    <div class="bar-chart" style="margin-bottom:14px;">
-      <div class="bc-title">Consultas por oferta</div>
-      <div class="bc-row"><span class="bc-label">20% off martes</span><div class="bc-track"><div class="bc-fill" style="width:85%;background:var(--orange)"></div></div><span class="bc-val">34</span></div>
-      <div class="bc-row"><span class="bc-label">Delivery gratis</span><div class="bc-track"><div class="bc-fill" style="width:55%;background:var(--t)"></div></div><span class="bc-val">22</span></div>
-      <div class="bc-row"><span class="bc-label">Menú del día</span><div class="bc-track"><div class="bc-fill" style="width:30%;background:var(--c)"></div></div><span class="bc-val">12</span></div>
-    </div>
-    <button class="btn-primary" onclick="navTo('consultas-com')">Ver consultas de vecinos (3 nuevas)</button>
-    <button class="btn-primary" style="background:var(--c);margin-top:10px;" onclick="navTo('nueva-oferta')">+ Nueva oferta</button>
-    <button class="btn-secondary-outline" onclick="navTo('alta-comercio')">Editar mi perfil</button>
   </div>
 </div>
 
-<!-- ===== SCREEN: CONSULTAS COMERCIANTE (mensajería interna) ===== -->
-<div class="screen" id="sc-consultas-com">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('comercio-tab')">←</span>
-    <span class="ph-title">Mensajes de vecinos</span>
-  </div>
-  <div style="display:flex;gap:8px;padding:10px 16px;overflow-x:auto;" id="con-filter-row">
-    <div class="sub-chip active" onclick="filterCon('todas',this)">Todas (5)</div>
-    <div class="sub-chip" onclick="filterCon('nuevas',this)">🔴 Nuevas (3)</div>
-    <div class="sub-chip" onclick="filterCon('respondidas',this)">✅ Respondidas (2)</div>
-  </div>
-  <div style="height:10px;"></div>
-  <div class="consultas-list" id="consultas-list"></div>
-</div>
-
-<!-- ===== SCREEN: CHAT INDIVIDUAL ===== -->
-<div class="screen chat-screen" id="sc-chat">
-  <div class="chat-header">
-    <span style="font-size:20px;cursor:pointer;" onclick="navTo('consultas-com')">←</span>
-    <div class="chat-av" id="chat-av" style="background:var(--orange)">MG</div>
-    <div>
-      <div class="chat-name" id="chat-name">María González</div>
-      <div class="chat-sub" id="chat-offer">📍 Belgrano 1234</div>
+<!-- REGISTRO VECINO -->
+<div class="pant" id="p-reg-vecino">
+  <div class="cab"><span class="cab-back" onclick="irA('inicio')">←</span><span class="cab-tit">Unirme a DOCTA</span></div>
+  <div class="form-p">
+    <div style="background:var(--naranja);border-radius:var(--radio);padding:18px;margin-bottom:20px;text-align:center">
+      <div style="font-size:30px;margin-bottom:6px">👋</div>
+      <div style="font-size:16px;font-weight:900;color:white">¡Bienvenido al barrio!</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.8);margin-top:4px">Registrate gratis y accedé a todas las ofertas</div>
     </div>
-  </div>
-  <div class="chat-messages" id="chat-messages"></div>
-  <div class="chat-input-bar">
-    <textarea class="chat-input" id="chat-input" placeholder="Escribí tu mensaje..." rows="1" onkeydown="handleChatKey(event)"></textarea>
-    <button class="chat-send" onclick="sendMsg()">➤</button>
+    <div class="campo"><label>Nombre y apellido <span class="req">*</span></label><input type="text" id="rv-nom" placeholder="Ej: María González"/></div>
+    <div class="campo"><label>Domicilio <span class="req">*</span></label><input type="text" id="rv-dom" placeholder="Ej: Belgrano 1234, DOCTA"/><div class="ay">Se usa para mostrarte comercios cercanos</div></div>
+    <div class="campo"><label>Teléfono WhatsApp <span class="req">*</span></label><input type="tel" id="rv-tel" placeholder="351-000-0000"/></div>
+    <div class="campo"><label>Email <span class="req">*</span></label><input type="email" id="rv-ema" placeholder="tu@email.com"/></div>
+    <div class="campo"><label>Contraseña <span class="req">*</span></label><input type="password" placeholder="Mínimo 6 caracteres"/></div>
+    <div class="info-b" style="background:#f0f9ff;color:#005a8a">🔒 Tus datos son privados. Solo se comparten con comercios cuando vos iniciás una consulta.</div>
+    <button class="btn-pri" onclick="regVecino()">Registrarme gratis</button>
+    <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--gris)">¿Ya tenés cuenta? <span style="color:var(--naranja);font-weight:700;cursor:pointer" onclick="irA('inicio')">Iniciar sesión</span></div>
   </div>
 </div>
 
-<!-- ===== SCREEN: BANDEJA VECINO (chats) ===== -->
-<div class="screen" id="sc-chats">
-  <div class="page-header"><span class="ph-title">💬 Mis mensajes</span></div>
-  <div style="height:12px;"></div>
-  <div class="inbox-list" id="inbox-list"></div>
-</div>
-
-<!-- ===== SCREEN: REGISTRO VECINO (autoservicio) ===== -->
-<div class="screen" id="sc-registro-vecino">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('inicio')">←</span>
-    <span class="ph-title">Unirme a DOCTA</span>
-  </div>
-  <div class="form-page">
-    <div style="background:var(--orange);border-radius:var(--radius);padding:16px;margin-bottom:20px;text-align:center;">
-      <div style="font-size:28px;margin-bottom:6px;">👋</div>
-      <div style="font-size:15px;font-weight:800;color:white;">¡Bienvenido al barrio!</div>
-      <div style="font-size:12px;color:rgba(255,255,255,.8);margin-top:4px;">Registrate gratis y accedé a todas las ofertas</div>
+<!-- REGISTRO COMERCIANTE -->
+<div class="pant" id="p-reg-comerciante">
+  <div class="cab"><span class="cab-back" onclick="irA('inicio')">←</span><span class="cab-tit">Registrar mi comercio</span></div>
+  <div class="form-p">
+    <div style="background:var(--oscuro);border-radius:var(--radio);padding:16px;margin-bottom:20px">
+      <div style="font-size:14px;font-weight:900;color:white;margin-bottom:4px">🏪 Tu comercio en DOCTA</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.5">La administración revisará tu solicitud y te avisará por email en 24-48hs.</div>
+      <div style="margin-top:10px;background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,.7)">⏳ Estado: <strong style="color:var(--amarillo)">Pendiente de aprobación</strong></div>
     </div>
-    <div class="field"><label>Nombre y apellido <span class="req">*</span></label><input type="text" id="rv-nombre" placeholder="Ej: María González"/></div>
-    <div class="field"><label>Domicilio <span class="req">*</span></label><input type="text" id="rv-domicilio" placeholder="Ej: Belgrano 1234, DOCTA"/><div class="hint">Se usa para mostrarte comercios cercanos</div></div>
-    <div class="field"><label>Teléfono WhatsApp <span class="req">*</span></label><input type="tel" id="rv-tel" placeholder="351-000-0000"/><div class="hint">Solo para que los comercios te contacten si es necesario</div></div>
-    <div class="field"><label>Email <span class="req">*</span></label><input type="email" id="rv-email" placeholder="tu@email.com"/></div>
-    <div class="field"><label>Contraseña <span class="req">*</span></label><input type="password" id="rv-pass" placeholder="Mínimo 6 caracteres"/></div>
-    <div style="background:#f0f9ff;border-radius:12px;padding:12px 14px;margin:4px 0 12px;font-size:12px;color:#005a8a;line-height:1.5;">
-      🔒 Tus datos son privados. Solo se comparten con comercios cuando vos iniciás una consulta.
+    <div class="f-sec">Elegí tu plan</div>
+    <div class="planes">
+      <div class="plan-op" onclick="selPlan(this)"><div class="radio"></div><div class="plan-inf"><div class="plan-nm">Plan Básico</div><div class="plan-ft">1 publicación activa</div></div><div class="plan-pr">$<span id="p-bas">1.200</span><small>/mes</small></div></div>
+      <div class="plan-op" onclick="selPlan(this)"><div class="radio"></div><div class="plan-inf"><div class="plan-nm">Plan Estándar</div><div class="plan-ft">3 publicaciones activas</div></div><div class="plan-pr">$<span id="p-est">2.200</span><small>/mes</small></div></div>
+      <div class="plan-op on" onclick="selPlan(this)"><div class="radio"></div><div class="plan-inf"><div class="plan-nm">Plan Premium ⭐</div><div class="plan-ft">5 publicaciones + banner</div></div><div class="plan-pr">$<span id="p-pre">3.500</span><small>/mes</small></div></div>
     </div>
-    <button class="btn-primary" onclick="registrarVecino()">Registrarme gratis</button>
-    <div style="text-align:center;margin-top:14px;font-size:13px;color:var(--muted);">¿Ya tenés cuenta? <span style="color:var(--orange);font-weight:700;cursor:pointer;" onclick="navTo('inicio')">Iniciar sesión</span></div>
-  </div>
-</div>
-
-<!-- ===== SCREEN: REGISTRO COMERCIANTE (autoservicio) ===== -->
-<div class="screen" id="sc-registro-comerciante">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('inicio')">←</span>
-    <span class="ph-title">Registrar mi comercio</span>
-  </div>
-  <div class="form-page">
-    <div style="background:var(--dark);border-radius:var(--radius);padding:16px;margin-bottom:20px;">
-      <div style="font-size:14px;font-weight:800;color:white;margin-bottom:4px;">🏪 Tu comercio en DOCTA</div>
-      <div style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.5;">Completá el formulario. La administración revisará tu solicitud y te avisará por email en 24-48hs.</div>
-      <div style="margin-top:10px;background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,.7);">⏳ Estado: <strong style="color:var(--o)">Pendiente de aprobación</strong></div>
+    <div class="f-sec">Datos del comercio</div>
+    <div class="campo"><label>Nombre comercial <span class="req">*</span></label><input type="text" placeholder="Ej: Pizzería La Italiana"/></div>
+    <div class="fila2">
+      <div class="campo"><label>Categoría <span class="req">*</span></label><select onchange="updSub(this)"><option value="gastronomia">Gastronomía</option><option value="hogar">Hogar</option><option value="mercado">Mercado</option><option value="salud">Salud</option><option value="belleza">Belleza</option><option value="indumentaria">Indumentaria</option><option value="tecnologia">Tecnología</option></select></div>
+      <div class="campo"><label>Especialidad <span class="req">*</span></label><select id="sub-sel"></select></div>
     </div>
-
-    <div class="form-section-title">Elegí tu plan</div>
-    <div class="plan-opts">
-      <div class="plan-opt" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Básico</div><div class="pf">1 publicación activa</div></div>
-        <div class="plan-price-tag">$<span id="prc-bas">1.200</span><small>/mes</small></div>
-      </div>
-      <div class="plan-opt" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Estándar</div><div class="pf">3 publicaciones activas</div></div>
-        <div class="plan-price-tag">$<span id="prc-est">2.200</span><small>/mes</small></div>
-      </div>
-      <div class="plan-opt sel" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Premium ⭐</div><div class="pf">5 publicaciones + banner</div></div>
-        <div class="plan-price-tag">$<span id="prc-pre">3.500</span><small>/mes</small></div>
-      </div>
+    <div class="campo"><label>Dirección <span class="req">*</span></label><input type="text" placeholder="Ej: San Martín 456"/></div>
+    <div class="campo"><label>Descripción <span class="opc">(opcional)</span></label><textarea placeholder="Contanos qué ofrecés..."></textarea></div>
+    <div class="f-sec">Datos fiscales</div>
+    <div class="campo"><label>CUIT <span class="req">*</span></label><input type="text" placeholder="20-12345678-9" maxlength="13" oninput="fmtCuit(this)"/><div class="ay">Para facturación del canon mensual</div></div>
+    <div class="campo"><label>Condición IVA <span class="req">*</span></label><select><option>Monotributista</option><option>Responsable Inscripto</option><option>Exento</option></select></div>
+    <div class="f-sec">Contacto</div>
+    <div class="fila2">
+      <div class="campo"><label>Teléfono <span class="req">*</span></label><input type="tel" placeholder="351-000-0000"/></div>
+      <div class="campo"><label>WhatsApp <span class="opc"></span></label><input type="tel" placeholder="351-000-0000"/></div>
     </div>
-
-    <div class="form-section-title">Datos del comercio</div>
-    <div class="field"><label>Nombre comercial <span class="req">*</span></label><input type="text" placeholder="Ej: Pizzería La Italiana"/></div>
-    <div class="row2">
-      <div class="field"><label>Categoría <span class="req">*</span></label><select onchange="updRegSub(this)"><option value="gastronomia">Gastronomía</option><option value="hogar">Hogar</option><option value="mercado">Mercado</option><option value="salud">Salud</option><option value="belleza">Belleza</option><option value="indumentaria">Indumentaria</option><option value="tecnologia">Tecnología</option></select></div>
-      <div class="field"><label>Especialidad <span class="req">*</span></label><select id="reg-sub"></select></div>
+    <div class="campo"><label>Email <span class="req">*</span></label><input type="email" placeholder="comercio@email.com"/></div>
+    <div class="campo"><label>Instagram <span class="opc"></span></label><input type="text" placeholder="@micomercio"/></div>
+    <div class="f-sec">Titular</div>
+    <div class="campo"><label>Nombre y apellido <span class="req">*</span></label><input type="text" placeholder="Ej: Juan García"/></div>
+    <div class="fila2">
+      <div class="campo"><label>DNI <span class="req">*</span></label><input type="text" placeholder="28.456.789"/></div>
+      <div class="campo"><label>Teléfono <span class="req">*</span></label><input type="tel" placeholder="351-000-0000"/></div>
     </div>
-    <div class="field"><label>Dirección <span class="req">*</span></label><input type="text" placeholder="Ej: San Martín 456"/></div>
-    <div class="field"><label>Descripción <span class="opt">(opcional)</span></label><textarea placeholder="Contanos qué ofrecés..."></textarea></div>
-
-    <div class="form-section-title">Datos fiscales</div>
-    <div class="field"><label>CUIT <span class="req">*</span></label><input type="text" placeholder="20-12345678-9" maxlength="13" oninput="fmtCuit(this)"/><div class="hint">Para facturación del canon mensual</div></div>
-    <div class="field"><label>Condición IVA <span class="req">*</span></label><select><option>Monotributista</option><option>Responsable Inscripto</option><option>Exento</option></select></div>
-
-    <div class="form-section-title">Contacto</div>
-    <div class="row2">
-      <div class="field"><label>Teléfono <span class="req">*</span></label><input type="text" placeholder="351-000-0000"/></div>
-      <div class="field"><label>WhatsApp <span class="opt"></span></label><input type="text" placeholder="351-000-0000"/></div>
-    </div>
-    <div class="field"><label>Email <span class="req">*</span></label><input type="email" placeholder="comercio@email.com"/></div>
-    <div class="field"><label>Instagram <span class="opt"></span></label><input type="text" placeholder="@micomercio"/></div>
-
-    <div class="form-section-title">Titular de la cuenta</div>
-    <div class="field"><label>Nombre y apellido <span class="req">*</span></label><input type="text" placeholder="Ej: Juan García"/></div>
-    <div class="row2">
-      <div class="field"><label>DNI <span class="req">*</span></label><input type="text" placeholder="28.456.789"/></div>
-      <div class="field"><label>Teléfono <span class="req">*</span></label><input type="text" placeholder="351-000-0000"/></div>
-    </div>
-    <div class="field"><label>Contraseña <span class="req">*</span></label><input type="password" placeholder="Mínimo 6 caracteres"/></div>
-
-    <div class="form-section-title">Pago del canon</div>
-    <div class="field"><label>Modalidad <span class="req">*</span></label><select><option>Transferencia bancaria</option><option>Efectivo</option><option>Mercado Pago</option></select></div>
-    <div class="field"><label>CBU / Alias <span class="opt"></span></label><input type="text" placeholder="alias.comercio.mp"/></div>
-
-    <button class="btn-primary" onclick="registrarComerciante()">Enviar solicitud</button>
-    <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5;">Al enviar aceptás los términos de DOCTA.<br>Te notificaremos por email cuando sea aprobado.</div>
+    <div class="campo"><label>Contraseña <span class="req">*</span></label><input type="password" placeholder="Mínimo 6 caracteres"/></div>
+    <div class="f-sec">Pago del canon</div>
+    <div class="campo"><label>Modalidad <span class="req">*</span></label><select><option>Transferencia bancaria</option><option>Efectivo</option><option>Mercado Pago</option></select></div>
+    <div class="campo"><label>CBU / Alias <span class="opc"></span></label><input type="text" placeholder="alias.comercio.mp"/></div>
+    <button class="btn-pri" onclick="regComerciante()">Enviar solicitud</button>
+    <div style="text-align:center;margin-top:12px;font-size:11px;color:var(--gris);line-height:1.5">Al enviar aceptás los términos de DOCTA.<br>Te notificaremos por email cuando sea aprobado.</div>
   </div>
 </div>
 
-<!-- ===== SCREEN: NUEVA OFERTA ===== -->
-<div class="screen" id="sc-nueva-oferta">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('comercio-tab')">←</span>
-    <span class="ph-title">Nueva oferta</span>
-  </div>
-  <div class="form-page">
-    <div class="form-section-title">Foto de la oferta</div>
-    <div class="upload-zone" id="of-zone">
-      <input type="file" accept="image/*" onchange="loadOfFoto(this)"/>
-      <div class="uz-txt" id="of-txt"><span class="uz-icon">📸</span><div class="uz-title">Subir foto de la oferta</div><div class="uz-sub">JPG o PNG · 800×500px recomendado</div></div>
-      <img class="uz-prev" id="of-prev" src="" alt=""/>
-      <span class="uz-clear" id="of-clear" onclick="clearOfFoto()">✕ Quitar foto</span>
+<!-- COMERCIANTE PANEL -->
+<div class="pant" id="p-com-panel">
+  <div class="cab"><span class="cab-tit">🏪 Mi comercio</span></div>
+  <div style="padding:16px">
+    <div class="grid2s">
+      <div class="sc"><div class="sc-v" style="color:var(--naranja)">1.240</div><div class="sc-l">Vistas</div><div class="sc-s">+18% este mes</div></div>
+      <div class="sc"><div class="sc-v" style="color:var(--naranja)">34</div><div class="sc-l">Mensajes</div><div class="sc-s">↑ 8 esta semana</div></div>
     </div>
-
-    <div class="form-section-title">Datos de la oferta</div>
-    <div class="field"><label>Título <span class="req">*</span></label><input type="text" placeholder="Ej: 20% off en pizzas los martes" maxlength="60"/></div>
-    <div class="field"><label>Descripción <span class="req">*</span></label><textarea placeholder="Detallá la oferta, condiciones, qué incluye..."></textarea></div>
-    <div class="field"><label>Precio promocional <span class="opt">(opcional)</span></label><input type="number" placeholder="Ej: 2250"/></div>
-    <div class="field"><label>Precio original <span class="opt">(opcional)</span></label><input type="number" placeholder="Ej: 4500"/></div>
-    <div class="row2">
-      <div class="field"><label>Categoría <span class="req">*</span></label><select><option>Gastronomía</option><option>Hogar</option><option>Mercado</option><option>Salud</option><option>Belleza</option></select></div>
-      <div class="field"><label>Subcategoría <span class="req">*</span></label><select><option>Pizzería</option><option>Café</option></select></div>
+    <div class="graf" style="margin-bottom:14px">
+      <div class="graf-t">Mensajes por oferta</div>
+      <div class="g-row"><span class="g-lab">20% off martes</span><div class="g-pist"><div class="g-bar" style="width:85%;background:var(--naranja)"></div></div><span class="g-val">34</span></div>
+      <div class="g-row"><span class="g-lab">Delivery gratis</span><div class="g-pist"><div class="g-bar" style="width:55%;background:var(--celeste)"></div></div><span class="g-val">22</span></div>
+      <div class="g-row"><span class="g-lab">Menú del día</span><div class="g-pist"><div class="g-bar" style="width:30%;background:var(--verde)"></div></div><span class="g-val">12</span></div>
     </div>
-
-    <div class="form-section-title">Badge / etiqueta</div>
-    <div class="badge-opts">
-      <div class="badge-opt sel" onclick="selBadge(this)">% OFF</div>
-      <div class="badge-opt" onclick="selBadge(this)">NUEVO</div>
-      <div class="badge-opt" onclick="selBadge(this)">PROMO</div>
-      <div class="badge-opt" onclick="selBadge(this)">COMBO</div>
-      <div class="badge-opt" onclick="selBadge(this)">2x1</div>
-      <div class="badge-opt" onclick="selBadge(this)">GRATIS</div>
-      <div class="badge-opt" onclick="selBadge(this)">URGENTE</div>
-    </div>
-
-    <div class="form-section-title">Vigencia</div>
-    <div class="row2">
-      <div class="field"><label>Desde <span class="req">*</span></label><input type="date"/></div>
-      <div class="field"><label>Hasta <span class="req">*</span></label><input type="date"/></div>
-    </div>
-    <div class="field"><label>Horario <span class="opt">(opcional)</span></label><input type="text" placeholder="Ej: Lunes a viernes 11-15hs"/></div>
-    <div class="field"><label>Condiciones <span class="opt">(opcional)</span></label><textarea placeholder="Restricciones, aclaraciones..."></textarea></div>
-    <button class="btn-primary" onclick="showToast('✅ Oferta enviada a revisión')">Publicar oferta</button>
+    <button class="btn-pri" onclick="irA('mensajes-com')">💬 Mensajes de vecinos <span style="background:rgba(255,255,255,.3);padding:1px 8px;border-radius:20px;margin-left:4px;font-size:12px">3</span></button>
+    <button class="btn-pri" style="background:var(--verde);margin-top:10px" onclick="irA('nueva-oferta')">+ Nueva oferta</button>
+    <button class="btn-sec" onclick="irA('reg-comerciante')">Editar mi perfil</button>
   </div>
 </div>
 
-<!-- ===== SCREEN: ALTA COMERCIO ===== -->
-<div class="screen" id="sc-alta-comercio">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('admin-panel')">←</span>
-    <span class="ph-title">Nuevo comercio</span>
+<!-- MENSAJES COMERCIANTE -->
+<div class="pant" id="p-mensajes-com">
+  <div class="cab"><span class="cab-back" onclick="irA('com-panel')">←</span><span class="cab-tit">Mensajes de vecinos</span></div>
+  <div class="fchips" id="fchips-msg">
+    <div class="schip on" onclick="filtMsg('todas',this)">Todas (5)</div>
+    <div class="schip" onclick="filtMsg('nuevas',this)">🔴 Nuevas (3)</div>
+    <div class="schip" onclick="filtMsg('leidas',this)">✅ Leídas (2)</div>
   </div>
-  <div class="form-page">
-    <div class="form-section-title">Elegí el plan</div>
-    <div class="plan-opts">
-      <div class="plan-opt" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Básico</div><div class="pf">1 publicación activa</div></div>
-        <div class="plan-price-tag">$<span id="prc-bas">1.200</span><small>/mes</small></div>
-      </div>
-      <div class="plan-opt" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Estándar</div><div class="pf">3 publicaciones activas</div></div>
-        <div class="plan-price-tag">$<span id="prc-est">2.200</span><small>/mes</small></div>
-      </div>
-      <div class="plan-opt sel" onclick="selPlan(this)">
-        <div class="radio"></div>
-        <div class="plan-label"><div class="pn">Plan Premium ⭐</div><div class="pf">5 publicaciones + banner</div></div>
-        <div class="plan-price-tag">$<span id="prc-pre">3.500</span><small>/mes</small></div>
-      </div>
+  <div style="height:10px"></div>
+  <div class="msg-list" id="lista-msgs"></div>
+</div>
+
+<!-- CHAT -->
+<div class="pant" id="p-chat" style="padding-bottom:0">
+  <div class="cab">
+    <span class="cab-back" onclick="irA('mensajes-com')">←</span>
+    <div id="chat-av" style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:white;background:var(--naranja)">MG</div>
+    <div><div class="cab-tit" id="chat-nm" style="font-size:14px">María González</div><div style="font-size:11px;color:var(--gris)" id="chat-of">📋 Oferta</div></div>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-msgs" id="chat-msgs"></div>
+    <div class="chat-bar">
+      <textarea class="chat-inp" id="chat-inp" placeholder="Escribí tu mensaje..." rows="1" onkeydown="enterEnv(event)"></textarea>
+      <button class="btn-send" onclick="envMsg()">➤</button>
     </div>
-
-    <div class="form-section-title">Imágenes</div>
-    <div class="field">
-      <label>Logo <span class="opt">(opcional)</span></label>
-      <div class="upload-zone" id="logo-zone">
-        <input type="file" accept="image/*" onchange="loadLogo(this)"/>
-        <div class="uz-txt" id="logo-txt"><span class="uz-icon">🏪</span><div class="uz-title">Subir logo del comercio</div><div class="uz-sub">200×200px recomendado</div></div>
-        <img class="uz-prev" id="logo-prev" src="" alt=""/>
-        <span class="uz-clear" id="logo-clear" onclick="clearLogo()">✕ Quitar</span>
-      </div>
-    </div>
-    <div class="field">
-      <label>Fotos del local <span class="opt">(hasta 4)</span></label>
-      <div class="fotos-4">
-        <div class="fslot" id="fs-0"><input type="file" accept="image/*" onchange="loadFoto(this,0)"/><div class="plus">+</div><img id="fi-0"/><button class="rm" id="fr-0" onclick="clearFoto(event,0)">✕</button></div>
-        <div class="fslot" id="fs-1"><input type="file" accept="image/*" onchange="loadFoto(this,1)"/><div class="plus">+</div><img id="fi-1"/><button class="rm" id="fr-1" onclick="clearFoto(event,1)">✕</button></div>
-        <div class="fslot" id="fs-2"><input type="file" accept="image/*" onchange="loadFoto(this,2)"/><div class="plus">+</div><img id="fi-2"/><button class="rm" id="fr-2" onclick="clearFoto(event,2)">✕</button></div>
-        <div class="fslot" id="fs-3"><input type="file" accept="image/*" onchange="loadFoto(this,3)"/><div class="plus">+</div><img id="fi-3"/><button class="rm" id="fr-3" onclick="clearFoto(event,3)">✕</button></div>
-      </div>
-    </div>
-
-    <div class="form-section-title">Datos del comercio</div>
-    <div class="field"><label>Nombre comercial <span class="req">*</span></label><input type="text" placeholder="Ej: Pizzería La Italiana"/></div>
-    <div class="row2">
-      <div class="field"><label>Categoría <span class="req">*</span></label><select onchange="updRegSub(this)"><option value="gastronomia">Gastronomía</option><option value="hogar">Hogar</option><option value="mercado">Mercado</option><option value="salud">Salud</option><option value="belleza">Belleza</option></select></div>
-      <div class="field"><label>Especialidad <span class="req">*</span></label><select id="reg-sub"></select></div>
-    </div>
-    <div class="field"><label>Dirección <span class="opt">(opcional)</span></label><input type="text" placeholder="Ej: San Martín 456"/></div>
-    <div class="field"><label>Descripción <span class="opt">(opcional)</span></label><textarea placeholder="Contanos qué ofrecés..."></textarea></div>
-
-    <div class="form-section-title">Datos fiscales</div>
-    <div class="field"><label>CUIT <span class="req">*</span></label><input type="text" placeholder="20-12345678-9" maxlength="13" oninput="fmtCuit(this)"/><div class="hint">Para facturación del canon mensual</div></div>
-    <div class="field"><label>Condición IVA <span class="req">*</span></label><select><option>Monotributista</option><option>Responsable Inscripto</option><option>Exento</option></select></div>
-
-    <div class="form-section-title">Contacto</div>
-    <div class="row2">
-      <div class="field"><label>Teléfono <span class="req">*</span></label><input type="text" placeholder="351-000-0000"/></div>
-      <div class="field"><label>WhatsApp <span class="opt"></span></label><input type="text" placeholder="351-000-0000"/></div>
-    </div>
-    <div class="field"><label>Email <span class="req">*</span></label><input type="text" placeholder="comercio@email.com"/></div>
-    <div class="field"><label>Instagram <span class="opt"></span></label><input type="text" placeholder="@micomercio"/></div>
-
-    <div class="form-section-title">Titular</div>
-    <div class="field"><label>Nombre y apellido <span class="req">*</span></label><input type="text" placeholder="Ej: Juan García"/></div>
-    <div class="row2">
-      <div class="field"><label>DNI <span class="req">*</span></label><input type="text" placeholder="28.456.789"/></div>
-      <div class="field"><label>Teléfono <span class="req">*</span></label><input type="text" placeholder="351-000-0000"/></div>
-    </div>
-
-    <div class="form-section-title">Pago del canon</div>
-    <div class="field"><label>Modalidad <span class="req">*</span></label><select><option>Transferencia bancaria</option><option>Efectivo</option><option>Mercado Pago</option></select></div>
-    <div class="field"><label>CBU / Alias <span class="opt"></span></label><input type="text" placeholder="alias.comercio.mp"/></div>
-
-    <button class="btn-primary" onclick="showToast('✅ Comercio registrado correctamente')">Registrar comercio</button>
   </div>
 </div>
 
-<!-- ===== SCREEN: ADMIN PANEL ===== -->
-<div class="screen" id="sc-admin-panel">
-  <div class="page-header"><span class="ph-title">📊 Panel administración</span></div>
-  <div class="admin-stats" style="margin-top:16px;">
-    <div class="admin-stat"><div class="asv" style="color:var(--d)">18</div><div class="asl">Comercios</div><div class="ass" style="color:var(--c)">↑ 2 nuevos</div></div>
-    <div class="admin-stat"><div class="asv" style="color:var(--t)">342</div><div class="asl">Vecinos</div><div class="ass" style="color:var(--c)">↑ 18%</div></div>
-    <div class="admin-stat"><div class="asv" style="color:var(--c)">24</div><div class="asl">Publicaciones</div><div class="ass" style="color:var(--muted)">3 en revisión</div></div>
-    <div class="admin-stat"><div class="asv" style="color:var(--a)">4</div><div class="asl">Canon pendiente</div><div class="ass" style="color:#e74c3c">cobrar</div></div>
+<!-- NUEVA OFERTA -->
+<div class="pant" id="p-nueva-oferta">
+  <div class="cab"><span class="cab-back" onclick="irA('com-panel')">←</span><span class="cab-tit">Nueva oferta</span></div>
+  <div class="form-p">
+    <div class="f-sec">Foto de la oferta</div>
+    <div class="uzone" id="uzone-of">
+      <input type="file" accept="image/*" onchange="cargarOf(this)"/>
+      <div class="u-txt" id="utxt-of"><span class="u-ico">📸</span><div class="u-tit">Subir foto de la oferta</div><div class="u-sub">JPG o PNG · 800×500px recomendado</div></div>
+      <img class="u-prev" id="uprev-of" src="" alt=""/>
+      <span class="u-clr" id="uclr-of" onclick="limpOf()">✕ Quitar foto</span>
+    </div>
+    <div class="f-sec">Datos</div>
+    <div class="campo"><label>Título <span class="req">*</span></label><input type="text" placeholder="Ej: 20% off en pizzas los martes" maxlength="60"/></div>
+    <div class="campo"><label>Descripción <span class="req">*</span></label><textarea placeholder="Detallá la oferta, condiciones..."></textarea></div>
+    <div class="fila2">
+      <div class="campo"><label>Precio promo <span class="opc"></span></label><input type="number" placeholder="Ej: 2250"/></div>
+      <div class="campo"><label>Precio original <span class="opc"></span></label><input type="number" placeholder="Ej: 4500"/></div>
+    </div>
+    <div class="campo"><label>Categoría <span class="req">*</span></label><select><option>Gastronomía</option><option>Hogar</option><option>Mercado</option><option>Salud</option><option>Belleza</option></select></div>
+    <div class="f-sec">Badge</div>
+    <div class="sel-bdg">
+      <div class="bdg-op on" onclick="selBdg(this)">% OFF</div>
+      <div class="bdg-op" onclick="selBdg(this)">NUEVO</div>
+      <div class="bdg-op" onclick="selBdg(this)">PROMO</div>
+      <div class="bdg-op" onclick="selBdg(this)">COMBO</div>
+      <div class="bdg-op" onclick="selBdg(this)">2x1</div>
+      <div class="bdg-op" onclick="selBdg(this)">GRATIS</div>
+      <div class="bdg-op" onclick="selBdg(this)">URGENTE</div>
+    </div>
+    <div class="f-sec">Vigencia</div>
+    <div class="fila2">
+      <div class="campo"><label>Desde <span class="req">*</span></label><input type="date"/></div>
+      <div class="campo"><label>Hasta <span class="req">*</span></label><input type="date"/></div>
+    </div>
+    <div class="campo"><label>Horario <span class="opc"></span></label><input type="text" placeholder="Ej: Lunes a viernes 11-15hs"/></div>
+    <div class="campo"><label>Condiciones <span class="opc"></span></label><textarea placeholder="Restricciones, aclaraciones..."></textarea></div>
+    <button class="btn-pri" onclick="toast('✅ Oferta enviada a revisión')">Publicar oferta</button>
   </div>
-  <div class="recaudado-card">
-    <div class="rec-left"><div class="rl">Recaudado este mes</div><div class="rv">$42.500</div></div>
-    <div class="rec-right"><div class="rl">Pendiente</div><div class="rv">$14.000</div></div>
-  </div>
+</div>
 
-  <!-- COMERCIANTES PENDIENTES DE APROBACIÓN -->
-  <div style="padding:0 16px 8px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;">
+<!-- ADMIN PANEL -->
+<div class="pant" id="p-admin-panel">
+  <div class="cab"><span class="cab-tit">📊 Panel administración</span></div>
+  <div class="stats-grid">
+    <div class="stat-c"><div class="stat-n" style="color:var(--naranja)">18</div><div class="stat-l">Comercios</div><div class="stat-s" style="color:var(--verde)">↑ 2 nuevos</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:var(--celeste)">342</div><div class="stat-l">Vecinos</div><div class="stat-s" style="color:var(--verde)">↑ 18%</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:var(--verde)">24</div><div class="stat-l">Publicaciones</div><div class="stat-s" style="color:var(--gris)">3 en revisión</div></div>
+    <div class="stat-c"><div class="stat-n" style="color:var(--violeta)">4</div><div class="stat-l">Canon pendiente</div><div class="stat-s" style="color:#e74c3c">cobrar</div></div>
+  </div>
+  <div class="rec-card">
+    <div><div class="rec-l">Recaudado este mes</div><div class="rec-v">$42.500</div></div>
+    <div style="text-align:right"><div class="rec-l">Pendiente</div><div class="rec-v2">$14.000</div></div>
+  </div>
+  <div style="padding:0 16px 8px;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px">
     ⏳ Solicitudes pendientes
-    <span style="background:var(--orange);color:white;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;">2</span>
+    <span id="badge-pend" style="background:var(--naranja);color:white;font-size:11px;font-weight:900;padding:2px 9px;border-radius:20px">2</span>
   </div>
-  <div id="approval-list"></div>
-
-  <div style="padding:8px 16px 8px;font-size:14px;font-weight:800;">Comercios activos y canon</div>
-  <div class="admin-table" id="admin-table"></div>
-  <div style="height:16px;"></div>
-  <div style="padding:0 16px;">
-    <button class="btn-secondary-outline" onclick="navTo('canon')">⚙️ Editar precios del canon</button>
-  </div>
-</div>
-
-<!-- ===== SCREEN: CANON ===== -->
-<div class="screen" id="sc-canon">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('admin-panel')">←</span>
-    <span class="ph-title">Precios del canon</span>
-  </div>
-  <div style="padding:16px;display:flex;flex-direction:column;gap:12px;">
-    <div style="background:white;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);">
-      <div style="flex:1;"><div style="font-size:14px;font-weight:800;">Plan Básico</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">1 publicación activa</div></div>
-      <div style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;">$<input type="number" id="cp-bas" value="1200" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--border);font-size:15px;font-weight:800;font-family:var(--font);text-align:right;outline:none;"/></div>
-    </div>
-    <div style="background:white;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);">
-      <div style="flex:1;"><div style="font-size:14px;font-weight:800;">Plan Estándar</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">3 publicaciones activas</div></div>
-      <div style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;">$<input type="number" id="cp-est" value="2200" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--border);font-size:15px;font-weight:800;font-family:var(--font);text-align:right;outline:none;"/></div>
-    </div>
-    <div style="background:white;border-radius:var(--radius);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);">
-      <div style="flex:1;"><div style="font-size:14px;font-weight:800;">Plan Premium ⭐</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">5 pub. + banner destacado</div></div>
-      <div style="display:flex;align-items:center;gap:4px;font-size:16px;font-weight:800;">$<input type="number" id="cp-pre" value="3500" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--border);font-size:15px;font-weight:800;font-family:var(--font);text-align:right;outline:none;"/></div>
-    </div>
-    <button class="btn-primary" onclick="savePrices()">Guardar precios</button>
+  <div id="lista-aprov"></div>
+  <div style="padding:8px 16px 8px;font-size:14px;font-weight:900">Comercios activos y canon</div>
+  <div class="tabla" id="tabla-admin"></div>
+  <div style="height:16px"></div>
+  <div style="padding:0 16px">
+    <button class="btn-sec" onclick="irA('canon')">⚙️ Editar precios del canon</button>
+    <button class="btn-sec" style="margin-top:10px" onclick="irA('alta-vecino')">👤 Registrar vecino manualmente</button>
   </div>
 </div>
 
-<!-- ===== SCREEN: ALTA VECINO (admin) ===== -->
-<div class="screen" id="sc-alta-vecino">
-  <div class="page-header">
-    <span class="ph-back" onclick="navTo('admin-panel')">←</span>
-    <span class="ph-title">Registrar vecino</span>
-  </div>
-  <div class="form-page">
-    <div style="background:#f0f9ff;border-radius:var(--radius);padding:14px;margin-bottom:16px;font-size:13px;color:#005a8a;line-height:1.5;">
-      💡 Los vecinos también pueden registrarse solos desde la pantalla de inicio tocando "Unirme a DOCTA".
+<!-- CANON -->
+<div class="pant" id="p-canon">
+  <div class="cab"><span class="cab-back" onclick="irA('admin-panel')">←</span><span class="cab-tit">Precios del canon</span></div>
+  <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+    <div style="background:white;border-radius:var(--radio);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+      <div style="flex:1"><div style="font-size:14px;font-weight:900">Plan Básico</div><div style="font-size:11px;color:var(--gris);margin-top:2px">1 publicación activa</div></div>
+      <div style="display:flex;align-items:center;gap:4px">$<input type="number" id="cp-bas" value="1200" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--borde);font-size:15px;font-weight:900;font-family:var(--fuente);text-align:right;outline:none"/></div>
     </div>
-    <div class="field"><label>Nombre y apellido <span class="req">*</span></label><input type="text" placeholder="Ej: María González"/></div>
-    <div class="field"><label>Domicilio <span class="req">*</span></label><input type="text" placeholder="Ej: Belgrano 1234"/></div>
-    <div class="field"><label>Teléfono WhatsApp <span class="req">*</span></label><input type="tel" placeholder="351-000-0000"/></div>
-    <div class="field"><label>Email <span class="req">*</span></label><input type="email" placeholder="maria@ejemplo.com"/></div>
-    <button class="btn-primary" onclick="showToast('✅ Vecino registrado correctamente')">Registrar vecino</button>
+    <div style="background:white;border-radius:var(--radio);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+      <div style="flex:1"><div style="font-size:14px;font-weight:900">Plan Estándar</div><div style="font-size:11px;color:var(--gris);margin-top:2px">3 publicaciones activas</div></div>
+      <div style="display:flex;align-items:center;gap:4px">$<input type="number" id="cp-est" value="2200" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--borde);font-size:15px;font-weight:900;font-family:var(--fuente);text-align:right;outline:none"/></div>
+    </div>
+    <div style="background:white;border-radius:var(--radio);padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+      <div style="flex:1"><div style="font-size:14px;font-weight:900">Plan Premium ⭐</div><div style="font-size:11px;color:var(--gris);margin-top:2px">5 pub. + banner destacado</div></div>
+      <div style="display:flex;align-items:center;gap:4px">$<input type="number" id="cp-pre" value="3500" min="0" step="100" style="width:85px;padding:8px;border-radius:10px;border:2px solid var(--borde);font-size:15px;font-weight:900;font-family:var(--fuente);text-align:right;outline:none"/></div>
+    </div>
+    <button class="btn-pri" onclick="guardarPrecios()">Guardar precios</button>
   </div>
 </div>
 
-<!-- BOTTOM NAV -->
-<div class="bottom-nav" id="bottom-nav">
-  <div class="nav-btn active" onclick="switchTab('inicio','home')" id="tab-inicio">
-    <span class="ni">🏠</span><span class="nl">Inicio</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('buscar','search')" id="tab-buscar">
-    <span class="ni">🔍</span><span class="nl">Buscar</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('mapa','map')" id="tab-mapa">
-    <span class="ni">📍</span><span class="nl">Mapa</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('favoritos','fav')" id="tab-favoritos">
-    <span class="ni">❤️</span><span class="nl">Favoritos</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('chats','chats')" id="tab-chats">
-    <div class="nb"><span class="ni">💬</span><div class="nb-dot"></div></div>
-    <span class="nl">Chats</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('perfil','profile')" id="tab-perfil">
-    <span class="ni">👤</span><span class="nl">Perfil</span>
-  </div>
-  <div class="nav-btn" onclick="switchTab('comercio-tab','shop')" id="tab-comercio-tab" style="display:none">
-    <span class="ni">🏪</span><span class="nl">Comercio</span>
+<!-- ALTA VECINO MANUAL -->
+<div class="pant" id="p-alta-vecino">
+  <div class="cab"><span class="cab-back" onclick="irA('admin-panel')">←</span><span class="cab-tit">Registrar vecino</span></div>
+  <div class="form-p">
+    <div class="info-b" style="background:#f0f9ff;color:#005a8a">💡 Los vecinos también pueden registrarse solos desde la pantalla de inicio.</div>
+    <div class="campo"><label>Nombre y apellido <span class="req">*</span></label><input type="text" placeholder="Ej: María González"/></div>
+    <div class="campo"><label>Domicilio <span class="req">*</span></label><input type="text" placeholder="Ej: Belgrano 1234"/></div>
+    <div class="campo"><label>Teléfono WhatsApp <span class="req">*</span></label><input type="tel" placeholder="351-000-0000"/></div>
+    <div class="campo"><label>Email <span class="req">*</span></label><input type="email" placeholder="maria@ejemplo.com"/></div>
+    <button class="btn-pri" onclick="toast('✅ Vecino registrado correctamente')">Registrar vecino</button>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- NAV -->
+<nav class="nav">
+  <div class="nb on" onclick="cambTab('inicio')" id="nb-inicio"><span class="nb-ico">🏠</span><span class="nb-lbl">Inicio</span></div>
+  <div class="nb" onclick="cambTab('buscar')" id="nb-buscar"><span class="nb-ico">🔍</span><span class="nb-lbl">Buscar</span></div>
+  <div class="nb" onclick="cambTab('mapa')" id="nb-mapa"><span class="nb-ico">📍</span><span class="nb-lbl">Mapa</span></div>
+  <div class="nb" onclick="cambTab('favoritos')" id="nb-favoritos"><span class="nb-ico">❤️</span><span class="nb-lbl">Favoritos</span></div>
+  <div class="nb" onclick="cambTab('chats')" id="nb-chats"><div class="nb-pt"><span class="nb-ico">💬</span><div class="nb-dot"></div></div><span class="nb-lbl">Mensajes</span></div>
+  <div class="nb" onclick="cambTab('perfil')" id="nb-perfil"><span class="nb-ico">👤</span><span class="nb-lbl">Perfil</span></div>
+  <div class="nb" onclick="cambTab('com-panel')" id="nb-com-panel" style="display:none"><span class="nb-ico">🏪</span><span class="nb-lbl">Comercio</span></div>
+</nav>
+
+<div class="toast" id="toast-el"></div>
 
 <script>
-// ===== DATA =====
-const subcatsMap={
+const SC={
   gastronomia:['Restaurante','Pizzería','Panadería','Café / Bar','Heladería','Delivery','Rotisería'],
   hogar:['Electricista','Plomero','Albañilería','Carpintería','Pintura','Herrería','Gasista','Cerrajero','Jardinería','Mudanzas','Limpieza','Aire acondicionado'],
   mercado:['Almacén','Verdulería','Carnicería','Fiambrería','Despensa'],
@@ -826,450 +610,198 @@ const subcatsMap={
   indumentaria:['Ropa mujer','Ropa hombre','Ropa niños','Zapatería','Accesorios'],
   tecnologia:['Celulares','Computadoras','Reparación','Electrodomésticos','Gaming'],
 };
-const catColors={
-  gastronomia:{bg:'#fff0e8',tx:'#a04a00',ac:'#f98530'},
-  hogar:{bg:'#e6f7ff',tx:'#005a8a',ac:'#00aef3'},
-  mercado:{bg:'#fffbe6',tx:'#7a6000',ac:'#f1c943'},
-  salud:{bg:'#e6f8f1',tx:'#065c35',ac:'#0ea05f'},
-  belleza:{bg:'#f7eef6',tx:'#6a1a5a',ac:'#a4388e'},
-  indumentaria:{bg:'#fdf0ff',tx:'#6a1a8a',ac:'#9c27b0'},
-  tecnologia:{bg:'#e8f5e9',tx:'#1a5c2a',ac:'#4caf50'},
+const COL={
+  gastronomia:{f:'#fff0e8',t:'#a04a00',a:'#f98530'},
+  hogar:{f:'#e6f7ff',t:'#005a8a',a:'#00aef3'},
+  mercado:{f:'#fffbe6',t:'#7a6000',a:'#f1c943'},
+  salud:{f:'#e6f8f1',t:'#065c35',a:'#0ea05f'},
+  belleza:{f:'#f7eef6',t:'#6a1a5a',a:'#a4388e'},
+  indumentaria:{f:'#fdf0ff',t:'#6a1a8a',a:'#9c27b0'},
+  tecnologia:{f:'#e8f5e9',t:'#1a5c2a',a:'#4caf50'},
 };
-
-const offers=[
-  {id:1,cat:'gastronomia',sub:'Pizzería',icon:'🍕',shop:'PIZZERÍA LA ITALIANA',title:'2x1 en Pizza Grande de Lunes a Miércoles',price:2250,oldPrice:4500,badge:'-50%',featured:true,days:2},
-  {id:2,cat:'tecnologia',sub:'Celulares',icon:'📱',shop:'TECHSTORE BA',title:'iPhone 15 Pro Max 512GB - Precio especial',price:2100000,oldPrice:2800000,badge:'-25%',featured:true,days:25},
-  {id:3,cat:'indumentaria',sub:'Ropa mujer',icon:'👗',shop:'MODA DOCTA',title:'30% off en toda la colección de invierno',price:null,oldPrice:null,badge:'-30%',featured:true,days:5},
-  {id:4,cat:'salud',sub:'Farmacia',icon:'💊',shop:'FARMACIA CENTRAL',title:'15% descuento adultos mayores todos los miércoles',price:null,oldPrice:null,badge:'15% OFF',featured:false,days:30},
-  {id:5,cat:'hogar',sub:'Plomero',icon:'🔧',shop:'PLOMERÍA RÁPIDA',title:'Destapación de cañerías en el día sin cargo traslado',price:null,oldPrice:null,badge:'URGENTE',featured:false,days:null},
-  {id:6,cat:'gastronomia',sub:'Café / Bar',icon:'☕',shop:'CAFÉ DEL PARQUE',title:'Café + medialunas por $900 de 8 a 10hs',price:900,oldPrice:1500,badge:'-40%',featured:false,days:7},
-  {id:7,cat:'mercado',sub:'Almacén',icon:'🛒',shop:'ALMACÉN LA ESQUINA',title:'2x1 en todas las conservas los sábados',price:null,oldPrice:null,badge:'2x1',featured:false,days:3},
-  {id:8,cat:'belleza',sub:'Peluquería',icon:'✂️',shop:'PELUQUERÍA ESTILO',title:'Corte + lavado + secado $1.500 lunes a jueves',price:1500,oldPrice:2800,badge:'-46%',featured:true,days:14},
+const OFS=[
+  {id:1,cat:'gastronomia',sub:'Pizzería',ic:'🍕',sh:'PIZZERÍA LA ITALIANA',ti:'2x1 en Pizza Grande de Lunes a Miércoles',pr:2250,pv:4500,bg:'-50%',d:true,ds:2},
+  {id:2,cat:'tecnologia',sub:'Celulares',ic:'📱',sh:'TECHSTORE BA',ti:'iPhone 15 Pro Max 512GB - Precio especial',pr:2100000,pv:2800000,bg:'-25%',d:true,ds:25},
+  {id:3,cat:'indumentaria',sub:'Ropa mujer',ic:'👗',sh:'MODA DOCTA',ti:'30% off en toda la colección de invierno',pr:null,pv:null,bg:'-30%',d:true,ds:5},
+  {id:4,cat:'salud',sub:'Farmacia',ic:'💊',sh:'FARMACIA CENTRAL',ti:'15% descuento adultos mayores todos los miércoles',pr:null,pv:null,bg:'15% OFF',d:false,ds:30},
+  {id:5,cat:'hogar',sub:'Plomero',ic:'🔧',sh:'PLOMERÍA RÁPIDA',ti:'Destapación de cañerías en el día sin cargo traslado',pr:null,pv:null,bg:'URGENTE',d:false,ds:null},
+  {id:6,cat:'gastronomia',sub:'Café / Bar',ic:'☕',sh:'CAFÉ DEL PARQUE',ti:'Café + medialunas por $900 de 8 a 10hs',pr:900,pv:1500,bg:'-40%',d:false,ds:7},
+  {id:7,cat:'mercado',sub:'Almacén',ic:'🛒',sh:'ALMACÉN LA ESQUINA',ti:'2x1 en todas las conservas los sábados',pr:null,pv:null,bg:'2x1',d:false,ds:3},
+  {id:8,cat:'belleza',sub:'Peluquería',ic:'✂️',sh:'PELUQUERÍA ESTILO',ti:'Corte + lavado + secado $1.500 lunes a jueves',pr:1500,pv:2800,bg:'-46%',d:true,ds:14},
 ];
-const comercios=[
-  {id:1,cat:'gastronomia',sub:'Pizzería',icon:'🍕',name:'Pizzería La Italiana',plan:'premium',vistas:1240,consultas:34,status:'paid'},
-  {id:2,cat:'mercado',sub:'Almacén',icon:'🛒',name:'Almacén La Esquina',plan:'basico',vistas:580,consultas:12,status:'paid'},
-  {id:3,cat:'belleza',sub:'Peluquería',icon:'✂️',name:'Peluquería Estilo',plan:'basico',vistas:420,consultas:8,status:'pend'},
-  {id:4,cat:'hogar',sub:'Plomero',icon:'🔧',name:'Plomería Rápida',plan:'estandar',vistas:690,consultas:22,status:'part'},
-  {id:5,cat:'salud',sub:'Farmacia',icon:'💊',name:'Farmacia Central',plan:'premium',vistas:860,consultas:31,status:'paid'},
-  {id:6,cat:'tecnologia',sub:'Celulares',icon:'📱',name:'TechStore BA',plan:'premium',vistas:1100,consultas:45,status:'paid'},
-  {id:7,cat:'indumentaria',sub:'Ropa mujer',icon:'👗',name:'Moda DOCTA',plan:'estandar',vistas:670,consultas:18,status:'pend'},
+const COMS=[
+  {id:1,cat:'gastronomia',sub:'Pizzería',ic:'🍕',nm:'Pizzería La Italiana',pl:'premium',vi:1240,co:34,st:'paid'},
+  {id:2,cat:'mercado',sub:'Almacén',ic:'🛒',nm:'Almacén La Esquina',pl:'basico',vi:580,co:12,st:'paid'},
+  {id:3,cat:'belleza',sub:'Peluquería',ic:'✂️',nm:'Peluquería Estilo',pl:'basico',vi:420,co:8,st:'pend'},
+  {id:4,cat:'hogar',sub:'Plomero',ic:'🔧',nm:'Plomería Rápida',pl:'estandar',vi:690,co:22,st:'part'},
+  {id:5,cat:'salud',sub:'Farmacia',ic:'💊',nm:'Farmacia Central',pl:'premium',vi:860,co:31,st:'paid'},
+  {id:6,cat:'tecnologia',sub:'Celulares',ic:'📱',nm:'TechStore BA',pl:'premium',vi:1100,co:45,st:'paid'},
 ];
-const consultas=[
-  {id:1,nombre:'María González',ini:'MG',color:'#f98530',dir:'Belgrano 1234',tel:'351-111-2222',oferta:'2x1 en Pizza Grande',icon:'🍕',badge:'-50%',bbg:'#fff0e8',btx:'#a04a00',msg:'Hola! ¿El 2x1 aplica también para empanadas?',hora:'hace 5 min',status:'nueva'},
-  {id:2,nombre:'Carlos Rodríguez',ini:'CR',color:'#00aef3',dir:'San Martín 456',tel:'351-333-4444',oferta:'Delivery gratis +$2.000',icon:'🛵',badge:'GRATIS',bbg:'#e6f8f1',btx:'#065c35',msg:'¿El delivery gratis incluye fines de semana?',hora:'hace 22 min',status:'nueva'},
-  {id:3,nombre:'Laura Méndez',ini:'LM',color:'#a4388e',dir:'Rivadavia 789',tel:'351-555-6666',oferta:'2x1 en Pizza Grande',icon:'🍕',badge:'-50%',bbg:'#fff0e8',btx:'#a04a00',msg:'Quiero hacer un pedido grande para la oficina.',hora:'hace 1 hora',status:'nueva'},
-  {id:4,nombre:'Roberto Sosa',ini:'RS',color:'#0ea05f',dir:'Mitre 321',tel:'351-777-8888',oferta:'Delivery gratis',icon:'🛵',badge:'GRATIS',bbg:'#e6f8f1',btx:'#065c35',msg:'¿Aceptan pago con Mercado Pago?',hora:'ayer 18:30',status:'respondida'},
-  {id:5,nombre:'Ana Torres',ini:'AT',color:'#f1c943',dir:'Córdoba 654',tel:'351-999-0000',oferta:'2x1 en Pizza Grande',icon:'🍕',badge:'-50%',bbg:'#fff0e8',btx:'#a04a00',msg:'¿Tienen pizza sin TACC? Somos celíacos.',hora:'ayer 14:15',status:'respondida'},
+const MSGS=[
+  {id:1,nm:'María González',ini:'MG',col:'#f98530',dir:'Belgrano 1234',of:'2x1 en Pizza Grande',ic:'🍕',bg:'-50%',bf:'#fff0e8',bt:'#a04a00',tx:'Hola! ¿El 2x1 aplica también para empanadas?',hr:'hace 5 min',st:'nueva'},
+  {id:2,nm:'Carlos Rodríguez',ini:'CR',col:'#00aef3',dir:'San Martín 456',of:'Delivery gratis',ic:'🛵',bg:'GRATIS',bf:'#e6f8f1',bt:'#065c35',tx:'¿El delivery gratis incluye fines de semana?',hr:'hace 22 min',st:'nueva'},
+  {id:3,nm:'Laura Méndez',ini:'LM',col:'#a4388e',dir:'Rivadavia 789',of:'2x1 en Pizza Grande',ic:'🍕',bg:'-50%',bf:'#fff0e8',bt:'#a04a00',tx:'Quiero hacer un pedido grande para la oficina.',hr:'hace 1h',st:'nueva'},
+  {id:4,nm:'Roberto Sosa',ini:'RS',col:'#0ea05f',dir:'Mitre 321',of:'Delivery gratis',ic:'🛵',bg:'GRATIS',bf:'#e6f8f1',bt:'#065c35',tx:'¿Aceptan pago con Mercado Pago?',hr:'ayer',st:'leido'},
+  {id:5,nm:'Ana Torres',ini:'AT',col:'#f1c943',dir:'Córdoba 654',of:'2x1 en Pizza Grande',ic:'🍕',bg:'-50%',bf:'#fff0e8',bt:'#a04a00',tx:'¿Tienen pizza sin TACC?',hr:'ayer',st:'leido'},
 ];
-const planInfo={basico:{l:'Básico',p:1200,cls:'plan-bas'},estandar:{l:'Estándar',p:2200,cls:'plan-est'},premium:{l:'Premium',p:3500,cls:'plan-pre'}};
-const statusInfo={paid:{l:'Pagado',cls:'st-p'},pend:{l:'Pendiente',cls:'st-n'},part:{l:'Parcial',cls:'st-pa'}};
+const PEND=[
+  {id:101,ic:'🍔',nm:'Burger House',cat:'gastronomia',sub:'Restaurante',cuit:'20-33445566-7',pl:'estandar',em:'burger@email.com'},
+  {id:102,ic:'💇',nm:'Beauty Center',cat:'belleza',sub:'Estética',cuit:'27-44556677-8',pl:'premium',em:'beauty@email.com'},
+];
+const PI={basico:{l:'Básico',p:1200},estandar:{l:'Estándar',p:2200},premium:{l:'Premium',p:3500}};
+const SI={paid:{l:'Pagado',c:'st-p'},pend:{l:'Pendiente',c:'st-n'},part:{l:'Parcial',c:'st-pa'}};
+const CHATS={};
 
-// ===== STATE =====
-let currentRole='vecino';
-let currentScreen='inicio';
-let currentCat='todos';
-let currentSub='todos';
-let filtroConsultas='todas';
-let searchQ='';
+let rol='vecino',catAct='todos',subAct='todos',filtMsg='todas',busqAct='',chatId=null;
 
-const mainTabs=['inicio','buscar','mapa','favoritos','chats','perfil'];
-const comTabs=['comercio-tab'];
-const adminTabs=['admin-panel'];
+const fmt=n=>new Intl.NumberFormat('es-AR').format(n);
+function toast(m){const t=document.getElementById('toast-el');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),3000);}
 
-// ===== RENDER OFFERS =====
-function fmt(n){return new Intl.NumberFormat('es-AR').format(n);}
-
-function renderOffers(){
-  const f=offers.filter(o=>{
-    const mc=currentCat==='todos'||o.cat===currentCat;
-    const ms=currentSub==='todos'||o.sub===currentSub;
-    const mq=!searchQ||(o.title.toLowerCase().includes(searchQ)||o.shop.toLowerCase().includes(searchQ));
-    return mc&&ms&&mq;
-  });
-  const dest=f.filter(o=>o.featured);
-  const rest=f.filter(o=>!o.featured);
-  let html='';
-  if(dest.length){
-    html+=`<div class="offers-list">`;
-    html+=dest.map(renderBigCard).join('');
-    html+=`</div>`;
-  }
-  if(rest.length){
-    html+=`<div class="section-title" style="font-size:16px;padding-top:8px">🏷️ Más ofertas</div>`;
-    html+=`<div class="offers-grid-2">`;
-    html+=rest.map(renderSmallCard).join('');
-    html+=`</div>`;
-  }
-  if(!f.length) html=`<div class="empty"><div class="ei">🔍</div><div class="et">Sin resultados</div><div class="es">Probá con otra categoría</div></div>`;
-  document.getElementById('offers-container').innerHTML=html;
+function irA(id){
+  document.querySelectorAll('.pant').forEach(p=>p.classList.remove('on'));
+  const el=document.getElementById('p-'+id);
+  if(el){el.classList.add('on');el.scrollTop=0;}
+  if(id==='mensajes-com') rendMsgs();
+  if(id==='admin-panel'){rendAdmin();rendAprov();}
+  if(id==='buscar'||id==='mapa') rendComs(id==='mapa'?'com-mapa':'com-buscar');
+  if(id==='chats') rendBandeja();
+}
+function cambTab(id){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  const t=document.getElementById('nb-'+id);
+  if(t) t.classList.add('on');
+  irA(id);
+}
+function setRol(r,btn){
+  rol=r;
+  document.querySelectorAll('.rol-tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const tc=document.getElementById('nb-com-panel');
+  if(r==='vecino'){tc.style.display='none';cambTab('inicio');}
+  else if(r==='comerciante'){tc.style.display='flex';document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));tc.classList.add('on');irA('com-panel');}
+  else{tc.style.display='none';document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));irA('admin-panel');}
 }
 
-function renderBigCard(o){
-  const cs=catColors[o.cat]||{bg:'#f0f0f0',tx:'#555',ac:'#888'};
-  const priceHtml=o.price?`<div class="offer-price-row"><span class="offer-price">$${fmt(o.price)}</span>${o.oldPrice?`<span class="offer-price-old">$${fmt(o.oldPrice)}</span>`:''}</div>`:'';
-  const daysHtml=o.days?`<div class="offer-meta"><span>⏱</span> ${o.days}d restantes</div>`:`<div class="offer-meta"><span>⏱</span> Sin vencimiento</div>`;
-  return`<div class="offer-card">
-    <div class="offer-img-wrap" style="background:${cs.bg}">
-      <div class="offer-img-ph" style="background:${cs.bg}">${o.icon}</div>
-      <span class="badge-discount">${o.badge}</span>
-      ${o.featured?`<span class="badge-featured">⚡ DESTACADA</span>`:''}
-      <div class="btn-fav">🤍</div>
-      <div class="btn-share">🔗</div>
-    </div>
-    <div class="offer-body">
-      <div class="offer-shop-name">${o.shop}</div>
-      <div class="offer-title">${o.title}</div>
-      ${priceHtml}
-      ${daysHtml}
-    </div>
-  </div>`;
+function rendOfs(){
+  const f=OFS.filter(o=>(catAct==='todos'||o.cat===catAct)&&(subAct==='todos'||o.sub===subAct)&&(!busqAct||(o.ti.toLowerCase().includes(busqAct)||o.sh.toLowerCase().includes(busqAct))));
+  const dest=f.filter(o=>o.d), rest=f.filter(o=>!o.d);
+  let h='';
+  if(dest.length){h+='<div class="of-list">'+dest.map(tGrande).join('')+'</div>';}
+  if(rest.length){h+='<div class="sec" style="font-size:16px;padding-top:8px">🏷️ Más ofertas</div><div class="grid2">'+rest.map(tChica).join('')+'</div>';}
+  if(!f.length) h='<div class="vacio"><div class="vacio-ico">🔍</div><div class="vacio-tit">Sin resultados</div><div>Probá con otra categoría</div></div>';
+  document.getElementById('cont-ofertas').innerHTML=h;
+}
+function tGrande(o){
+  const c=COL[o.cat]||{f:'#f0f0f0',t:'#555',a:'#888'};
+  const pr=o.pr?`<div class="of-precio-row"><span class="of-precio">$${fmt(o.pr)}</span>${o.pv?`<span class="of-viejo">$${fmt(o.pv)}</span>`:''}</div>`:'';
+  const ds=o.ds?`<div class="of-meta">⏱ ${o.ds}d restantes</div>`:`<div class="of-meta">⏱ Sin vencimiento</div>`;
+  return`<div class="of-card"><div class="of-img" style="background:${c.f}"><div class="of-ph" style="background:${c.f}">${o.ic}</div><span class="b-desc">${o.bg}</span>${o.d?'<span class="b-dest">⚡ DESTACADA</span>':''}<div class="b-fav">🤍</div><div class="b-share">🔗</div></div><div class="of-body"><div class="of-shop">${o.sh}</div><div class="of-tit">${o.ti}</div>${pr}${ds}<button class="btn-consultar" onclick="consultOf(${o.id})">💬 Consultar oferta</button></div></div>`;
+}
+function tChica(o){
+  const c=COL[o.cat]||{f:'#f0f0f0',a:'#888'};
+  return`<div class="of-sm"><div class="of-sm-img" style="background:${c.f}"><div class="of-ph" style="background:${c.f};height:120px;font-size:48px">${o.ic}</div><span class="b-desc" style="font-size:11px;padding:3px 9px;top:8px;left:8px">${o.bg}</span></div><div class="of-sm-body"><div class="of-sm-shop">${o.sh}</div><div class="of-sm-tit">${o.ti}</div>${o.pr?`<div class="of-sm-precio">$${fmt(o.pr)}</div>${o.pv?`<div class="of-sm-viejo">$${fmt(o.pv)}</div>`:''}`:''}<div class="of-sm-meta">${o.ds?o.ds+'d restantes':'Siempre disponible'}</div></div></div>`;
+}
+function consultOf(id){const o=OFS.find(x=>x.id===id);if(o) toast('💬 Consulta enviada a '+o.sh.split(' ').slice(0,2).join(' '));}
+
+function filtCat(cat,btn){
+  catAct=cat;subAct='todos';
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+  const sw=document.getElementById('subcats-wrap');
+  if(cat!=='todos'&&SC[cat]){sw.classList.add('on');sw.innerHTML=['Todos',...SC[cat]].map((s,i)=>`<div class="schip${i===0?' on':''}" onclick="filtSub('${s==='Todos'?'todos':s}',this)">${s}</div>`).join('');}
+  else sw.classList.remove('on');
+  rendOfs();
+}
+function filtSub(s,btn){subAct=s;document.querySelectorAll('.schip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');rendOfs();}
+function buscar(v){busqAct=v.toLowerCase();rendOfs();}
+function buscarCom(v){rendComs('com-buscar',v.toLowerCase());}
+
+function rendComs(cid='com-buscar',q=''){
+  const el=document.getElementById(cid);if(!el)return;
+  const f=q?COMS.filter(c=>c.nm.toLowerCase().includes(q)||c.sub.toLowerCase().includes(q)):COMS;
+  el.innerHTML=f.map(c=>{
+    const cs=COL[c.cat]||{f:'#f0f0f0'};const p=PI[c.pl];
+    const pc=c.pl==='premium'?'p-pre':c.pl==='estandar'?'p-est':'p-bas';
+    return`<div class="com-card"><div class="com-logo" style="background:${cs.f}">${c.ic}</div><div class="com-info"><div class="com-nm">${c.nm}</div><div class="com-sub">${c.sub}</div><div class="com-stats"><span class="com-st"><b>${c.vi.toLocaleString()}</b> vistas</span><span class="com-st"><b>${c.co}</b> consultas</span></div></div><span class="plan-pill ${pc}">${p.l}</span></div>`;
+  }).join('')||'<div class="vacio"><div class="vacio-ico">🏪</div><div class="vacio-tit">Sin resultados</div></div>';
 }
 
-function renderSmallCard(o){
-  const cs=catColors[o.cat]||{bg:'#f0f0f0',tx:'#555',ac:'#888'};
-  return`<div class="offer-card-sm">
-    <div class="offer-sm-img" style="background:${cs.bg}">
-      <div class="offer-img-ph" style="background:${cs.bg};font-size:40px;height:130px;">${o.icon}</div>
-      <span class="badge-discount" style="font-size:11px;padding:3px 9px;top:8px;left:8px;">${o.badge}</span>
-    </div>
-    <div class="offer-sm-body">
-      <div class="offer-sm-shop">${o.shop}</div>
-      <div class="offer-sm-title">${o.title}</div>
-      ${o.price?`<div class="offer-sm-price">$${fmt(o.price)}</div>${o.oldPrice?`<div class="offer-sm-old">$${fmt(o.oldPrice)}</div>`:''}`:'' }
-      <div class="offer-sm-meta">${o.days?o.days+'d restantes':'Disponible siempre'}</div>
-    </div>
-  </div>`;
+function rendMsgs(){
+  const f=MSGS.filter(m=>filtMsg==='todas'||(filtMsg==='nuevas'&&m.st==='nueva')||(filtMsg==='leidas'&&m.st==='leido'));
+  const el=document.getElementById('lista-msgs');if(!el)return;
+  el.innerHTML=f.map(m=>`<div class="msg-card ${m.st==='nueva'?'nuevo':'leido'}" onclick="abrirChat(${m.id})"><div class="msg-hdr"><div class="msg-av" style="background:${m.col}">${m.ini}</div><div><div class="msg-nm">${m.nm}${m.st==='nueva'?'<span class="tag-nvo">NUEVO</span>':''}</div><div class="msg-dir">📍 ${m.dir}</div></div><span class="msg-hr">${m.hr}</span></div><div class="msg-of"><span class="msg-of-ico">${m.ic}</span><div><div class="msg-of-tit">${m.of}</div><span class="msg-of-bdg" style="background:${m.bf};color:${m.bt}">${m.bg}</span></div></div><div class="msg-txt">"${m.tx}"</div><div style="display:flex;gap:8px"><button class="btn-resp" onclick="event.stopPropagation();abrirChat(${m.id})">💬 Responder</button>${m.st==='nueva'?`<button class="btn-lei" onclick="event.stopPropagation();marcarLeido(${m.id})">✓ Leído</button>`:''}</div></div>`).join('')||'<div class="vacio"><div class="vacio-ico">💬</div><div class="vacio-tit">Sin mensajes</div><div>Cuando un vecino consulte una oferta, aparece acá</div></div>';
 }
-
-// ===== RENDER COMERCIOS =====
-function renderComercios(containerId='comercios-list'){
-  const el=document.getElementById(containerId);
-  if(!el) return;
-  el.innerHTML=comercios.map(c=>{
-    const cs=catColors[c.cat]||{bg:'#f0f0f0',ac:'#888'};
-    const p=planInfo[c.plan];
-    return`<div class="comercio-card">
-      <div class="com-logo-big" style="background:${cs.bg}">${c.icon}</div>
-      <div class="com-info">
-        <div class="com-name-big">${c.name}</div>
-        <div class="com-cat-row">${c.sub}</div>
-        <div class="com-stats-row">
-          <span class="com-stat-sm"><b>${c.vistas.toLocaleString()}</b> vistas</span>
-          <span class="com-stat-sm"><b>${c.consultas}</b> consultas</span>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-        <span class="com-plan-tag ${p.cls}">${p.l}</span>
-        <span class="com-arrow">›</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// ===== RENDER CONSULTAS (mensajería interna) =====
-function renderConsultas(){
-  const f=consultas.filter(c=>filtroConsultas==='todas'||(filtroConsultas==='nuevas'&&c.status==='nueva')||(filtroConsultas==='respondidas'&&c.status==='respondida'));
-  const el=document.getElementById('consultas-list');
-  if(!el) return;
-  el.innerHTML=f.map(c=>`
-    <div class="consulta-card ${c.status}" onclick="abrirChat(${c.id})">
-      <div class="con-header">
-        <div class="con-av" style="background:${c.color}">${c.ini}</div>
-        <div>
-          <div class="con-name">${c.nombre}${c.status==='nueva'?'<span class="con-new-tag">NUEVO</span>':''}</div>
-          <div class="con-detail">📍 ${c.dir}</div>
-        </div>
-        <span class="con-time">${c.hora}</span>
-      </div>
-      <div class="con-oferta-box">
-        <span class="con-of-icon">${c.icon}</span>
-        <div><div class="con-of-title">${c.oferta}</div><span class="con-of-badge" style="background:${c.bbg};color:${c.btx}">${c.badge}</span></div>
-      </div>
-      <div class="con-msg">"${c.msg}"</div>
-      <div class="con-btns">
-        <button class="btn-responder" onclick="event.stopPropagation();abrirChat(${c.id})">💬 Responder</button>
-        ${c.status==='nueva'?`<button class="btn-leida" onclick="event.stopPropagation();markRead(${c.id})">✓ Leída</button>`:''}
-      </div>
-    </div>
-  `).join('')||`<div class="empty"><div class="ei">💬</div><div class="et">Sin mensajes</div><div class="es">Cuando un vecino consulte una oferta, aparece acá</div></div>`;
-}
-
-// ===== CHAT INTERNO =====
-let chatConversaciones={
-  1:[
-    {out:false,msg:'Hola! ¿El 2x1 aplica también para empanadas?',hora:'10:32'},
-  ],
-  2:[
-    {out:false,msg:'¿El delivery gratis incluye fines de semana?',hora:'10:10'},
-  ],
-  3:[
-    {out:false,msg:'Quiero hacer un pedido grande para la oficina.',hora:'09:45'},
-  ],
-  4:[
-    {out:false,msg:'¿Aceptan pago con Mercado Pago?',hora:'ayer'},
-    {out:true,msg:'Hola Roberto! Sí, aceptamos Mercado Pago sin problema.',hora:'ayer'},
-  ],
-  5:[
-    {out:false,msg:'¿Tienen pizza sin TACC? Somos celíacos.',hora:'ayer'},
-    {out:true,msg:'Hola Ana! Sí tenemos opciones sin TACC. Te recomendamos la Margherita especial.',hora:'ayer'},
-  ],
-};
-let chatActivoId=null;
+function filtMsg2(f,btn){filtMsg=f;document.querySelectorAll('#fchips-msg .schip').forEach(b=>b.classList.remove('on'));btn.classList.add('on');rendMsgs();}
+function filtMsg(f,btn){filtMsg2(f,btn);}
+function marcarLeido(id){const m=MSGS.find(x=>x.id===id);if(m)m.st='leido';rendMsgs();toast('✅ Marcado como leído');}
 
 function abrirChat(id){
-  const c=consultas.find(x=>x.id===id);
-  if(!c) return;
-  chatActivoId=id;
-  if(c.status==='nueva'){c.status='respondida'; renderConsultas();}
-  document.getElementById('chat-av').textContent=c.ini;
-  document.getElementById('chat-av').style.background=c.color;
-  document.getElementById('chat-name').textContent=c.nombre;
-  document.getElementById('chat-offer').textContent='📋 '+c.oferta;
-  renderChatMessages();
-  navTo('chat');
+  const m=MSGS.find(x=>x.id===id);if(!m)return;
+  chatId=id;if(m.st==='nueva')m.st='leido';
+  const av=document.getElementById('chat-av');av.textContent=m.ini;av.style.background=m.col;
+  document.getElementById('chat-nm').textContent=m.nm;
+  document.getElementById('chat-of').textContent='📋 '+m.of;
+  if(!CHATS[id])CHATS[id]=[{sal:false,tx:m.tx,hr:m.hr}];
+  rendChat();irA('chat');
 }
-
-function renderChatMessages(){
-  const msgs=chatConversaciones[chatActivoId]||[];
-  document.getElementById('chat-messages').innerHTML=msgs.map(m=>`
-    <div style="display:flex;flex-direction:column;align-items:${m.out?'flex-end':'flex-start'}">
-      <div class="msg-bubble ${m.out?'msg-out':'msg-in'}">${m.msg}<div class="msg-time">${m.hora}</div></div>
-    </div>
-  `).join('');
-  const el=document.getElementById('chat-messages');
+function rendChat(){
+  const ms=CHATS[chatId]||[];
+  const el=document.getElementById('chat-msgs');
+  el.innerHTML=ms.map(m=>`<div class="${m.sal?'bur-out':'bur-in'}"><div class="bur ${m.sal?'bur-o':'bur-i'}">${m.tx}<div class="bur-hr">${m.hr}</div></div></div>`).join('');
   el.scrollTop=el.scrollHeight;
 }
+function envMsg(){
+  const inp=document.getElementById('chat-inp');const txt=inp.value.trim();if(!txt)return;
+  if(!CHATS[chatId])CHATS[chatId]=[];
+  const n=new Date();CHATS[chatId].push({sal:true,tx:txt,hr:`${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`});
+  inp.value='';rendChat();
+}
+function enterEnv(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();envMsg();}}
 
-function sendMsg(){
-  const inp=document.getElementById('chat-input');
-  const txt=inp.value.trim();
-  if(!txt) return;
-  if(!chatConversaciones[chatActivoId]) chatConversaciones[chatActivoId]=[];
-  const now=new Date();
-  chatConversaciones[chatActivoId].push({out:true,msg:txt,hora:`${now.getHours()}:${String(now.getMinutes()).padStart(2,'0')}`});
-  inp.value='';
-  renderChatMessages();
+function rendBandeja(){
+  const el=document.getElementById('lista-bandeja');if(!el)return;
+  const b=[{ic:'🍕',f:'#fff0e8',co:'Pizzería La Italiana',pv:'Sí, el 2x1 aplica para empanadas también.',hr:'hace 2h',nl:true},{ic:'💊',f:'#e6f8f1',co:'Farmacia Central',pv:'El descuento es todos los miércoles.',hr:'ayer',nl:false}];
+  el.innerHTML=b.map(i=>`<div class="bandeja-item ${i.nl?'noleido':''}"><div class="band-ico" style="background:${i.f}">${i.ic}</div><div class="band-info"><div class="band-com">${i.co}</div><div class="band-prev">${i.pv}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="band-hr">${i.hr}</span>${i.nl?'<div class="puntito"></div>':''}</div></div>`).join('');
 }
 
-function handleChatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
-
-// ===== BANDEJA VECINO =====
-function renderInbox(){
-  const el=document.getElementById('inbox-list');
-  if(!el) return;
-  const inbox=[
-    {icon:'🍕',shop:'Pizzería La Italiana',preview:'Hola! Sí, el 2x1 aplica para empanadas también.',time:'hace 2h',unread:true},
-    {icon:'💊',shop:'Farmacia Central',preview:'El descuento es todos los miércoles para jubilados.',time:'ayer',unread:false},
-  ];
-  if(!inbox.length){el.innerHTML=`<div class="empty"><div class="ei">💬</div><div class="et">Sin mensajes</div><div class="es">Cuando consultes una oferta, la respuesta aparece acá</div></div>`;return;}
-  el.innerHTML=inbox.map(i=>`
-    <div class="inbox-item ${i.unread?'unread':''}">
-      <div class="inbox-av">${i.icon}</div>
-      <div class="inbox-info">
-        <div class="inbox-shop">${i.shop}</div>
-        <div class="inbox-preview">${i.preview}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-        <span class="inbox-time">${i.time}</span>
-        ${i.unread?'<div class="inbox-unread-dot"></div>':''}
-      </div>
-    </div>
-  `).join('');
+function rendAdmin(){
+  const el=document.getElementById('tabla-admin');if(!el)return;
+  el.innerHTML=COMS.map(c=>{const cs=COL[c.cat]||{f:'#f0f0f0'};const p=PI[c.pl];const s=SI[c.st];return`<div class="t-row"><div class="t-ico" style="background:${cs.f}">${c.ic}</div><div class="t-info"><div class="t-nm">${c.nm}</div><div class="t-plan">Plan ${p.l}</div></div><div class="t-der"><div class="t-monto">$${p.p.toLocaleString()}</div><span class="${s.c}">${s.l}</span></div></div>`;}).join('');
 }
-
-// ===== APROBACIONES ADMIN =====
-const pendingComerciantes=[
-  {id:101,icon:'🍔',name:'Burger House',cat:'gastronomia',sub:'Restaurante',cuit:'20-33445566-7',plan:'estandar',email:'burger@email.com'},
-  {id:102,icon:'💇',name:'Beauty Center',cat:'belleza',sub:'Estética',cuit:'27-44556677-8',plan:'premium',email:'beauty@email.com'},
-];
-
-function renderApprovals(){
-  const el=document.getElementById('approval-list');
-  if(!el) return;
-  if(!pendingComerciantes.length){el.innerHTML='';return;}
-  const cs=catColors;
-  el.innerHTML=pendingComerciantes.map(c=>{
-    const p=planInfo[c.plan];
-    const color=(cs[c.cat]||{bg:'#f0f0f0'}).bg;
-    return`<div class="approval-card">
-      <div class="ap-header">
-        <div class="ap-icon" style="background:${color}">${c.icon}</div>
-        <div>
-          <div class="ap-name">${c.name}</div>
-          <div class="ap-sub">${c.sub}</div>
-        </div>
-        <span class="ap-tag">⏳ Pendiente</span>
-      </div>
-      <div class="ap-details">
-        <span class="ap-detail">📋 CUIT: ${c.cuit}</span>
-        <span class="ap-detail">📧 ${c.email}</span>
-        <span class="ap-detail">Plan ${p.l} · $${p.p.toLocaleString()}/mes</span>
-      </div>
-      <div class="ap-btns">
-        <button class="btn-aprobar" onclick="aprobarCom(${c.id})">✅ Aprobar</button>
-        <button class="btn-rechazar" onclick="rechazarCom(${c.id})">✕ Rechazar</button>
-      </div>
-    </div>`;
-  }).join('');
+function rendAprov(){
+  const el=document.getElementById('lista-aprov');const bdg=document.getElementById('badge-pend');if(!el)return;
+  bdg.textContent=PEND.length;
+  if(!PEND.length){el.innerHTML='<div style="padding:0 16px 8px;font-size:13px;color:var(--gris)">Sin solicitudes pendientes ✅</div>';return;}
+  el.innerHTML=PEND.map(c=>{const cs=COL[c.cat]||{f:'#f0f0f0'};const p=PI[c.pl];return`<div class="aprov-card"><div class="ap-hdr"><div class="ap-ico" style="background:${cs.f}">${c.ic}</div><div><div class="ap-nm">${c.nm}</div><div class="ap-sub">${c.sub}</div></div><span class="tag-pend">⏳ Pendiente</span></div><div class="ap-datos"><span class="ap-dato">📋 ${c.cuit}</span><span class="ap-dato">📧 ${c.em}</span><span class="ap-dato">Plan ${p.l} · $${p.p.toLocaleString()}/mes</span></div><div class="ap-btns"><button class="btn-apr" onclick="aprobar(${c.id})">✅ Aprobar</button><button class="btn-rech" onclick="rechazar(${c.id})">✕ Rechazar</button></div></div>`;}).join('');
 }
-
-function aprobarCom(id){
-  const idx=pendingComerciantes.findIndex(x=>x.id===id);
-  if(idx>-1){const c=pendingComerciantes.splice(idx,1)[0];showToast(`✅ ${c.name} aprobado y notificado`);}
-  renderApprovals();renderAdminTable();
-}
-function rechazarCom(id){
-  const idx=pendingComerciantes.findIndex(x=>x.id===id);
-  if(idx>-1){const c=pendingComerciantes.splice(idx,1)[0];showToast(`❌ ${c.name} rechazado`);}
-  renderApprovals();
-}
-
-// ===== REGISTRO VECINO =====
-function registrarVecino(){
-  const n=document.getElementById('rv-nombre').value.trim();
-  const d=document.getElementById('rv-domicilio').value.trim();
-  const t=document.getElementById('rv-tel').value.trim();
-  const e=document.getElementById('rv-email').value.trim();
-  if(!n||!d||!t||!e){showToast('⚠️ Completá todos los campos');return;}
-  showToast('✅ ¡Bienvenido a DOCTA! Ya podés ver todas las ofertas');
-  setTimeout(()=>navTo('inicio'),1500);
-}
-
-// ===== REGISTRO COMERCIANTE =====
-function registrarComerciante(){
-  showToast('📨 Solicitud enviada. Te avisamos por email en 24-48hs');
-  setTimeout(()=>navTo('inicio'),2000);
-}
-
-function markRead(id){
-  const c=consultas.find(x=>x.id===id);
-  if(c) c.status='respondida';
-  renderConsultas();
-  showToast('✅ Consulta marcada como respondida');
-}
-
-// ===== RENDER ADMIN TABLE =====
-function renderAdminTable(){
-  const el=document.getElementById('admin-table');
-  if(!el) return;
-  el.innerHTML=comercios.map(c=>{
-    const p=planInfo[c.plan];
-    const st=statusInfo[c.status];
-    const cs=catColors[c.cat]||{bg:'#f0f0f0'};
-    return`<div class="at-row">
-      <div class="at-icon" style="background:${cs.bg}">${c.icon}</div>
-      <div class="at-info">
-        <div class="at-name">${c.name}</div>
-        <div class="at-plan">Plan ${p.l}</div>
-      </div>
-      <div class="at-right">
-        <div class="at-amount">$${p.p.toLocaleString()}</div>
-        <span class="at-status ${st.cls}">${st.l}</span>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-// ===== FILTER =====
-function filterCat(cat,btn){
-  currentCat=cat; currentSub='todos';
-  document.querySelectorAll('.cat-chip').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const sr=document.getElementById('sub-chips-scroll');
-  if(cat!=='todos'&&subcatsMap[cat]){
-    sr.style.display='flex';
-    sr.innerHTML=['Todos',...subcatsMap[cat]].map((s,i)=>`<div class="sub-chip${i===0?' active':''}" onclick="filterSub('${s==='Todos'?'todos':s}',this)">${s}</div>`).join('');
-  }else{sr.style.display='none';}
-  renderOffers();
-}
-function filterSub(sub,btn){
-  currentSub=sub;
-  document.querySelectorAll('.sub-chip').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderOffers();
-}
-function onSearch(v){searchQ=v.toLowerCase();renderOffers();}
-function filterCon(f,btn){
-  filtroConsultas=f;
-  document.querySelectorAll('#con-filter-row .sub-chip').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderConsultas();
-}
-
-// ===== NAV =====
-function switchTab(id,key){
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-'+id)?.classList.add('active');
-  navTo(id);
-}
-function navTo(id){
-  currentScreen=id;
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  const sc=document.getElementById('sc-'+id);
-  if(sc) sc.classList.add('active');
-  if(id==='buscar'||id==='mapa') renderComercios(id==='mapa'?'mapa-coms-list':'comercios-list');
-  if(id==='consultas-com') renderConsultas();
-  if(id==='admin-panel'){renderAdminTable();renderApprovals();}
-  if(id==='chats') renderInbox();
-}
-
-// ===== ROLE =====
-function setRole(role,btn){
-  currentRole=role;
-  document.querySelectorAll('.role-tab').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  const comTab=document.getElementById('tab-comercio-tab');
-  if(role==='vecino'){
-    comTab.style.display='none';
-    navTo('inicio');
-    switchTab('inicio');
-    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-inicio').classList.add('active');
-  } else if(role==='comerciante'){
-    comTab.style.display='flex';
-    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-comercio-tab').classList.add('active');
-    navTo('comercio-tab');
-  } else {
-    comTab.style.display='none';
-    navTo('admin-panel');
-    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-  }
-}
-
-// ===== FORMS =====
-function selPlan(el){document.querySelectorAll('.plan-opt').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');}
-function selBadge(el){document.querySelectorAll('.badge-opt').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
-function fmtCuit(el){let v=el.value.replace(/\D/g,'');if(v.length>2)v=v.slice(0,2)+'-'+v.slice(2);if(v.length>11)v=v.slice(0,11)+'-'+v.slice(11);el.value=v.slice(0,13);}
-function updRegSub(sel){const c=sel.value;const sub=document.getElementById('reg-sub');if(sub)sub.innerHTML=(subcatsMap[c]||[]).map(s=>`<option>${s}</option>`).join('');}
-
-function loadLogo(input){if(!input.files||!input.files[0])return;const r=new FileReader();r.onload=e=>{document.getElementById('logo-prev').src=e.target.result;document.getElementById('logo-prev').classList.add('show');document.getElementById('logo-txt').classList.add('hide');document.getElementById('logo-clear').classList.add('show');document.getElementById('logo-zone').classList.add('has-img');};r.readAsDataURL(input.files[0]);}
-function clearLogo(){document.getElementById('logo-prev').src='';document.getElementById('logo-prev').classList.remove('show');document.getElementById('logo-txt').classList.remove('hide');document.getElementById('logo-clear').classList.remove('show');document.getElementById('logo-zone').classList.remove('has-img');}
-function loadFoto(input,idx){if(!input.files||!input.files[0])return;const r=new FileReader();r.onload=e=>{document.getElementById('fi-'+idx).src=e.target.result;document.getElementById('fi-'+idx).classList.add('show');document.getElementById('fs-'+idx).querySelector('.plus').style.display='none';document.getElementById('fr-'+idx).classList.add('show');};r.readAsDataURL(input.files[0]);}
-function clearFoto(e,idx){e.stopPropagation();document.getElementById('fi-'+idx).src='';document.getElementById('fi-'+idx).classList.remove('show');document.getElementById('fs-'+idx).querySelector('.plus').style.display='block';document.getElementById('fr-'+idx).classList.remove('show');}
-function loadOfFoto(input){if(!input.files||!input.files[0])return;const r=new FileReader();r.onload=e=>{document.getElementById('of-prev').src=e.target.result;document.getElementById('of-prev').classList.add('show');document.getElementById('of-txt').classList.add('hide');document.getElementById('of-clear').classList.add('show');document.getElementById('of-zone').classList.add('has-img');};r.readAsDataURL(input.files[0]);}
-function clearOfFoto(){document.getElementById('of-prev').src='';document.getElementById('of-prev').classList.remove('show');document.getElementById('of-txt').classList.remove('hide');document.getElementById('of-clear').classList.remove('show');document.getElementById('of-zone').classList.remove('has-img');}
-
-function savePrices(){
+function aprobar(id){const i=PEND.findIndex(x=>x.id===id);if(i>-1){const c=PEND.splice(i,1)[0];toast('✅ '+c.nm+' aprobado');}rendAprov();rendAdmin();}
+function rechazar(id){const i=PEND.findIndex(x=>x.id===id);if(i>-1){const c=PEND.splice(i,1)[0];toast('❌ '+c.nm+' rechazado');}rendAprov();}
+function guardarPrecios(){
   const b=parseInt(document.getElementById('cp-bas').value)||0;
   const e=parseInt(document.getElementById('cp-est').value)||0;
   const p=parseInt(document.getElementById('cp-pre').value)||0;
-  planInfo.basico.p=b;planInfo.estandar.p=e;planInfo.premium.p=p;
-  document.getElementById('prc-bas').textContent=b.toLocaleString();
-  document.getElementById('prc-est').textContent=e.toLocaleString();
-  document.getElementById('prc-pre').textContent=p.toLocaleString();
-  showToast('✅ Precios del canon actualizados');
+  PI.basico.p=b;PI.estandar.p=e;PI.premium.p=p;
+  document.getElementById('p-bas').textContent=b.toLocaleString();
+  document.getElementById('p-est').textContent=e.toLocaleString();
+  document.getElementById('p-pre').textContent=p.toLocaleString();
+  toast('✅ Precios actualizados en toda la app');
 }
 
-// ===== TOAST =====
-let toastTmr;
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTmr);toastTmr=setTimeout(()=>t.classList.remove('show'),3000);}
+function selPlan(el){document.querySelectorAll('.plan-op').forEach(p=>p.classList.remove('on'));el.classList.add('on');}
+function selBdg(el){document.querySelectorAll('.bdg-op').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function fmtCuit(el){let v=el.value.replace(/\D/g,'');if(v.length>2)v=v.slice(0,2)+'-'+v.slice(2);if(v.length>11)v=v.slice(0,11)+'-'+v.slice(11);el.value=v.slice(0,13);}
+function updSub(sel){const c=sel.value;const s=document.getElementById('sub-sel');if(s)s.innerHTML=(SC[c]||[]).map(x=>`<option>${x}</option>`).join('');}
+function regVecino(){
+  const n=document.getElementById('rv-nom').value.trim();const d=document.getElementById('rv-dom').value.trim();const t=document.getElementById('rv-tel').value.trim();const e=document.getElementById('rv-ema').value.trim();
+  if(!n||!d||!t||!e){toast('⚠️ Completá todos los campos obligatorios');return;}
+  toast('✅ ¡Bienvenido a DOCTA!');setTimeout(()=>irA('inicio'),1500);
+}
+function regComerciante(){toast('📨 Solicitud enviada. Te avisamos en 24-48hs');setTimeout(()=>irA('inicio'),2000);}
+function cargarOf(input){if(!input.files||!input.files[0])return;const r=new FileReader();r.onload=e=>{document.getElementById('uprev-of').src=e.target.result;document.getElementById('uprev-of').classList.add('on');document.getElementById('utxt-of').classList.add('off');document.getElementById('uclr-of').classList.add('on');document.getElementById('uzone-of').classList.add('hasimg');};r.readAsDataURL(input.files[0]);}
+function limpOf(){document.getElementById('uprev-of').src='';document.getElementById('uprev-of').classList.remove('on');document.getElementById('utxt-of').classList.remove('off');document.getElementById('uclr-of').classList.remove('on');document.getElementById('uzone-of').classList.remove('hasimg');}
 
-// INIT
-updRegSub({value:'gastronomia'});
-renderOffers();
-renderInbox();
+updSub({value:'gastronomia'});
+rendOfs();
+rendBandeja();
 </script>
 </body>
 </html>
